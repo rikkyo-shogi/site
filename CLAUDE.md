@@ -29,7 +29,7 @@
 
 ## ビルド・デプロイ
 
-- 公開URL: `https://rikkyo-shogi.github.io/site/`（Astro v6、`output:'static'`、`base:'/site'`）
+- 公開URL: `https://rikkyo-shogi.github.io/site/`（Astro v7、`output:'static'`、`base:'/site'`）
 - ローカル: `cd site && npm ci && npm run build`（確認は `npm run preview`）
 - デプロイ: `main` への push で自動（`data/confirmed/**`・`data/shadan/**`・`site/**` の変更が対象）
 - スクレイピング作業の前に `requirements.md` §1.5.1 の到達確認を必ず実施（不達なら勝手にダミーデータで進めない）

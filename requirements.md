@@ -626,7 +626,7 @@ repo-root/
 ## 7. 非機能要件 / 技術スタック
 
 - **静的サイト**(SSG)。GitHub Pages で公開(GitHub Actions で自動ビルド・デプロイ)。
-  - フレームワークは **Astro**（実装済み。Node 20 + astro v6）。
+  - フレームワークは **Astro**（実装済み。Node 22 + astro v7）。
   - GitHub Pages のベースパス(`/<repo>/`)に対応できるよう、リンクは相対 or ベースパス設定で。
 - 収集スクリプトは **Python**(`requests` + `pdfplumber` + `beautifulsoup4` + `openpyxl`)。
   - PDF / HTML / xlsx の3形式に対応(全国連盟は形式が混在するため)。

@@ -8,6 +8,8 @@ export default defineConfig({
   site: 'https://rikkyo-shogi.github.io/site',
   base: '/site',
   output: 'static',
+  // Astro 7 の既定('jsx')は要素間の空白を削除し表示が変わるため、v6 までのロスレス圧縮を維持する
+  compressHTML: true,
   integrations: [
     sitemap({
       // 検証中で検索エンジンにインデックスさせたくないページを除外(推測しづらいランダムなURL)
