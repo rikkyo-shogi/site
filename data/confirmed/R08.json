@@ -47,6 +47,30 @@
     },
     {
       "level": "regional",
+      "type": "team",
+      "name": "東日本選抜トーナメント",
+      "division": null,
+      "season_half": "spring",
+      "date": "2026年7月19日(日)",
+      "venue": "東京理科大学神楽坂キャンパス",
+      "source_url": "http://kantoshogi.web.fc2.com/kekka/R08/R8higashinihonsenbatsu.pdf",
+      "source_type": "kanto_pdf",
+      "rikkyo_present": true,
+      "rikkyo_result": {
+        "rank": null,
+        "wins": 0,
+        "losses": 1,
+        "points": null,
+        "promotion": null,
+        "note": "B2級2位で出場、1回戦で青山学院大学に敗退"
+      },
+      "rikkyo_players": [],
+      "national_qualification": null,
+      "bbs_detail": null,
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
       "type": "individual",
       "name": "春季個人戦選手権の部",
       "division": null,
@@ -60,13 +84,136 @@
         {
           "name": "冨永 和冶",
           "grade": 3,
-          "best_result": "ベスト32",
+          "best_result": "ベスト64",
           "rank": null
         },
         {
           "name": "青木 聖悟",
           "grade": 3,
           "best_result": "ベスト32",
+          "rank": null
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "春季個人戦奨励の部",
+      "division": null,
+      "season_half": "spring",
+      "date": "2026年5月10日(日)",
+      "venue": "東京理科大学神楽坂キャンパス",
+      "source_url": "http://kantoshogi.web.fc2.com/kekka/R08/R8harukojinsyoureikekka.pdf",
+      "source_type": "kanto_pdf",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "廣岡 遼",
+          "grade": null,
+          "best_result": "1勝3敗（41位）",
+          "rank": 41
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "新人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": "2026年9月13日(日)・20日(日)",
+      "venue": "東京理科大学神楽坂キャンパス",
+      "source_url": "https://x.com/rikkyoshogi/status/2101666600328048809",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "重田 和樹",
+          "grade": 1,
+          "best_result": "ベスト16",
+          "rank": null
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "清流戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": "2026年9月13日(日)・20日(日)",
+      "venue": "東京理科大学神楽坂キャンパス",
+      "source_url": "https://x.com/rikkyoshogi/status/2099071863779713052",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "布谷 柊羽",
+          "grade": 2,
+          "best_result": "予選敗退（2勝2敗）",
+          "rank": null
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "達人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": "2026年9月13日(日)・20日(日)",
+      "venue": "東京理科大学神楽坂キャンパス",
+      "source_url": "https://x.com/rikkyoshogi/status/2099071863779713052",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "川之上 慎",
+          "grade": 5,
+          "best_result": "予選敗退（0勝3敗）",
+          "rank": null
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "秋季個人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": "2026年10月18日(日)・25日(日)",
+      "venue": "東京理科大学神楽坂キャンパス",
+      "source_url": "https://x.com/rikkyoshogi/status/2111709611707511062",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "福田 旭",
+          "grade": 3,
+          "best_result": "ベスト32",
+          "rank": null
+        },
+        {
+          "name": "羽田 蓮",
+          "grade": 2,
+          "best_result": "ベスト32",
+          "rank": null
+        },
+        {
+          "name": "冨永 和冶",
+          "grade": 3,
+          "best_result": "ベスト64",
+          "rank": null
+        },
+        {
+          "name": "布谷 柊羽",
+          "grade": 2,
+          "best_result": "ベスト64",
           "rank": null
         }
       ],

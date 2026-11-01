@@ -456,8 +456,9 @@ HTML/xlsx ファイル先頭行付近から `1日目 ○月○日 於 ○○大�
 | `events[].schedule` | array\|null | – | 複数日程（`ScheduleDay[]`）。HTML/xlsx から自動抽出 |
 | `events[].confidence` | enum | ✓ | `confirmed`(人手確認済み)\| `auto`(自動抽出のみ・未確認) |
 
-- `manual` は黒板写真・口頭情報など非公式ソースの手動入力（サイト上の出典ラベルは「部内記録」表示。
-  リンク先となる公開URLが無いためラベルのみでリンクは張らない）。
+- `manual` は黒板写真・口頭情報・部公式SNS投稿など、連盟/全国連盟以外を出典とする手動入力
+  （サイト上の出典ラベルは「部内記録」表示）。`source_url` がプレースホルダ `"#"` のときは
+  ラベルのみでリンクを張らず、実URL（部公式Xの投稿等）が入っているときはそのURLへリンクする。
   公式PDFが後から公開されたら該当の `kanto_*` に変更し `source_url` を実URLへ更新する。
   enum を増やす場合は `data/schema.json` にも追記が必要。
 - `club_html` は部自身が過去に公開していた大会結果まとめページ（例: `www2.rikkyo.ac.jp/web/z4000060/homepage1/`

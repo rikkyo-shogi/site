@@ -127,9 +127,9 @@ const rikkyoRow = kt?.rows.find(r => r.team.includes('立教'));
     </div>
   )}
 
-  {/* manual はリンク先となる公開URLが無いため、出典ラベルのみ表示する(requirements §5) */}
+  {/* source_url が "#" プレースホルダ(公開URLなし)の場合のみ出典ラベルのみ表示する(requirements §5) */}
   <div class="source-link">
-    {event.source_type === 'manual'
+    {event.source_url === '#'
       ? <span class="source-plain">[出典: {sourceLabel}]</span>
       : <a href={event.source_url} target="_blank" rel="noopener">[{sourceLabel} 出典]</a>}
   </div>
