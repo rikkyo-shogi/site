@@ -90,7 +90,7 @@ export interface Event {
 }
 
 export interface PromotionMilestone {
-  /** 見出し文言 例: "24年ぶりのA級復帰" */
+  /** 見出し文言 例: "24年ぶりのA級昇級" */
   headline: string;
   season: string;
   season_label: string;
@@ -148,10 +148,11 @@ function seasonToYear(s: string): number | null {
 }
 
 /**
- * A級への昇級(B1級で「昇級」)に、前回A級に在籍していた半期から何年ぶりかを付与する。
+ * A級への昇級(B1級で「昇級」)に、前回A級に在籍していた半期から何年ぶりのA級昇級かを付与する。
  * 年数 = 復帰する半期(昇級の次の半期)の年度 − 最後にA級に在籍した半期の年度。
  * 例: 最後のA級在籍 H15秋(2003) → R08秋にB1で昇級 → R09春(2027)にA級 = 24年ぶり。
- * 前回のA級在籍が収録データに無い場合は付与しない(未収録期間 H17〜H20 等があるため断定しない)。
+ * 前回のA級在籍が収録データに無い場合は付与しない。ただし未収録年度(H17〜H20 等)を跨ぐ場合は
+ * 間のA級在籍を検出できず年数が過大になりうる。新たに付与される年数は外部ソースで裏取りすること。
  */
 function annotateMilestones(seasons: SeasonData[]): void {
   const ordered = [...seasons].sort((a, b) => seasonSortRank(a.season) - seasonSortRank(b.season));
@@ -171,7 +172,7 @@ function annotateMilestones(seasons: SeasonData[]): void {
       const returnYear = e.season_half === 'autumn' ? y + 1 : y;   // 昇級の次の半期
       if (returnYear - y0 < 2) continue;
       e.milestone = {
-        headline: `${returnYear - y0}年ぶりのA級復帰`,
+        headline: `${returnYear - y0}年ぶりのA級昇級`,
         season: s.season,
         season_label: s.season_label,
       };

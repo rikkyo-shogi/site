@@ -20,7 +20,7 @@
 ├── scraper/              # Python製スクレイパー（fetch_kanto/fetch_shadan/build_shadan_history/build_shadan_players 等）
 ├── site/                 # Astro製の公開サイト本体
 │   ├── src/layouts/BaseLayout.astro   # head メタ・共通ヘッダー/フッターの一元管理
-│   ├── src/components/{TeamEvent,IndividualEvent,SeasonSection,LeagueTrend,ShadanPlayerRating}.astro
+│   ├── src/components/{TeamEvent,IndividualEvent,SeasonSection,LeagueTrend,ShadanPlayerRating,MilestoneNotice}.astro
 │   ├── src/pages/{index,result/index,archives/index,shadan/index}.astro、shadan/<ランダム文字列>.astro
 │   │   # shadan/<ランダム文字列>.astro は検証用の独立ページ（ナビ・shadan/index からリンクしない、noindex）
 │   └── public/{robots.txt,ogp.png,...}
