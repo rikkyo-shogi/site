@@ -119,6 +119,53 @@
     },
     {
       "level": "regional",
+      "type": "team",
+      "name": "秋季団体戦",
+      "division": "B級1組",
+      "season_half": "autumn",
+      "date": null,
+      "venue": null,
+      "source_url": "https://x.com/rikkyoshogi/status/2129522404343091262",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_result": {
+        "rank": 1,
+        "wins": 6,
+        "losses": 1,
+        "points": 6,
+        "promotion": "昇級",
+        "note": ""
+      },
+      "rikkyo_players": [
+        {"name": "青木 聖悟", "grade": 3, "best_result": "団体戦全勝", "rank": null},
+        {"name": "福田 旭", "grade": 3, "best_result": "団体戦全勝", "rank": null},
+        {"name": "重田 和樹", "grade": 1, "best_result": "団体戦全勝", "rank": null}
+      ],
+      "national_qualification": null,
+      "bbs_detail": null,
+      "kanto_table": {
+        "division": "B級1組",
+        "teams": ["東京科学大学", "一橋大学", "法政大学", "千葉大学", "東洋大学", "筑波大学", "帝京大学", "立教大学"],
+        "team_abbrevs": ["科学", "一橋", "法政", "千葉", "東洋", "筑波", "帝京", "立教"],
+        "rows": [
+          {"seeding": 1, "team": "東京科学大学", "scores": [null, 2, 3, 0, 2, 1, 5, 1], "wins": 14, "points": 1, "rank": 7, "promotion": "降級"},
+          {"seeding": 2, "team": "一橋大学",     "scores": [5, null, 2, 4, 3, 3, 6, 4], "wins": 27, "points": 4, "rank": 4, "promotion": null},
+          {"seeding": 3, "team": "法政大学",     "scores": [4, 5, null, 4, 4, 3, 5, 1], "wins": 26, "points": 5, "rank": 3, "promotion": null},
+          {"seeding": 4, "team": "千葉大学",     "scores": [7, 3, 3, null, 3, 3, 5, 3], "wins": 27, "points": 2, "rank": 6, "promotion": null},
+          {"seeding": 5, "team": "東洋大学",     "scores": [5, 4, 3, 4, null, 3, 4, 1], "wins": 24, "points": 4, "rank": 5, "promotion": null},
+          {"seeding": 6, "team": "筑波大学",     "scores": [6, 4, 4, 4, 4, null, 4, 2], "wins": 28, "points": 6, "rank": 2, "promotion": "昇級"},
+          {"seeding": 7, "team": "帝京大学",     "scores": [2, 1, 2, 2, 3, 3, null, 1], "wins": 14, "points": 0, "rank": 8, "promotion": "降級"},
+          {"seeding": 8, "team": "立教大学",     "scores": [6, 3, 6, 4, 6, 5, 6, null], "wins": 36, "points": 6, "rank": 1, "promotion": "昇級"}
+        ]
+      },
+      "schedule": [
+        {"day": 1, "date": "令和8年11月29日", "venue": "東京理科大学神楽坂キャンパス"},
+        {"day": 2, "date": "令和8年12月6日", "venue": "青山学院大学渋谷キャンパス"}
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
       "type": "individual",
       "name": "新人戦",
       "division": null,

@@ -1,0 +1,26 @@
+---
+// 最新年度の節目(例: N年ぶりのA級復帰)をページ上部で告知する。
+// 節目は loadData.ts の annotateMilestones() がデータから自動判定する(手書きの文言は持たない)。
+import type { PromotionMilestone } from '../utils/loadData';
+
+interface Props { milestone: PromotionMilestone }
+const { milestone } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<a class="milestone-notice" href={`${base}/result/#${milestone.season}`}>
+  <span class="mn-label">{milestone.season_label}</span>
+  <span class="mn-headline">🎉 {milestone.headline}！</span>
+</a>
+
+<style>
+  .milestone-notice {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center;
+    gap: 0.2rem 0.8rem; margin: 0 0 1.5rem; padding: 0.9rem 1rem; border-radius: 8px;
+    background: linear-gradient(90deg, #541a86, #8a3fc4); color: #fff; text-decoration: none;
+    box-shadow: 0 2px 8px rgba(84, 26, 134, 0.25);
+  }
+  .milestone-notice:hover { box-shadow: 0 4px 14px rgba(84, 26, 134, 0.4); }
+  .mn-label { font-size: 0.8rem; opacity: 0.9; }
+  .mn-headline { font-size: 1.25rem; font-weight: bold; }
+</style>

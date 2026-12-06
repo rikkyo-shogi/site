@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MilestoneNotice from '../components/MilestoneNotice.astro';
+import { loadAllSeasons, latestMilestone } from '../utils/loadData';
+
+const milestone = latestMilestone(await loadAllSeasons());
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -24,6 +28,8 @@ const jsonLd = JSON.stringify({
       <h2>立教大学将棋部</h2>
       <p>学生大会・社団戦の成績を公開しています。</p>
     </div>
+
+    {milestone && <MilestoneNotice milestone={milestone} />}
 
     <div class="menu">
       <a class="menu-card" href={`${base}/result/`}>

@@ -85,6 +85,15 @@ export interface Event {
   kanto_table: KantoTable | null;
   schedule: ScheduleDay[] | null;
   confidence: 'auto' | 'confirmed';
+  /** 実行時に付与(JSONには無い)。A級昇級など特筆すべき節目。annotateMilestones() 参照 */
+  milestone?: PromotionMilestone;
+}
+
+export interface PromotionMilestone {
+  /** 見出し文言 例: "24年ぶりのA級復帰" */
+  headline: string;
+  season: string;
+  season_label: string;
 }
 
 export interface SeasonData {
@@ -127,7 +136,54 @@ export async function loadAllSeasons(): Promise<SeasonData[]> {
   // 年度の新しい順(和暦→令和>平成、数字の降順)
   seasons.sort((a, b) => seasonSortRank(b.season) - seasonSortRank(a.season));
 
+  annotateMilestones(seasons);
   return seasons;
+}
+
+/** 年度キー → 西暦年度(H01=1989, R01=2019) */
+function seasonToYear(s: string): number | null {
+  const m = s.match(/^(R|H)(\d+)$/i);
+  if (!m) return null;
+  return (m[1].toUpperCase() === 'R' ? 2018 : 1988) + parseInt(m[2]);
+}
+
+/**
+ * A級への昇級(B1級で「昇級」)に、前回A級に在籍していた半期から何年ぶりかを付与する。
+ * 年数 = 復帰する半期(昇級の次の半期)の年度 − 最後にA級に在籍した半期の年度。
+ * 例: 最後のA級在籍 H15秋(2003) → R08秋にB1で昇級 → R09春(2027)にA級 = 24年ぶり。
+ * 前回のA級在籍が収録データに無い場合は付与しない(未収録期間 H17〜H20 等があるため断定しない)。
+ */
+function annotateMilestones(seasons: SeasonData[]): void {
+  const ordered = [...seasons].sort((a, b) => seasonSortRank(a.season) - seasonSortRank(b.season));
+  const halfOrder = (h: string | null) => (h === 'spring' ? 0 : 1);
+  let lastA: { season: SeasonData; half: 'spring' | 'autumn' } | null = null;
+  for (const s of ordered) {
+    const events = s.events
+      .filter(e => e.type === 'team' && e.level === 'regional' && e.division != null && e.season_half != null)
+      .sort((a, b) => halfOrder(a.season_half) - halfOrder(b.season_half));
+    for (const e of events) {
+      const level = DIVISION_TABLE[e.division!]?.level;
+      if (level === 5) { lastA = { season: s, half: e.season_half! }; continue; }
+      if (level !== 4 || e.rikkyo_result?.promotion !== '昇級' || !lastA) continue;
+      const y0 = seasonToYear(lastA.season.season);
+      const y = seasonToYear(s.season);
+      if (y0 == null || y == null) continue;
+      const returnYear = e.season_half === 'autumn' ? y + 1 : y;   // 昇級の次の半期
+      if (returnYear - y0 < 2) continue;
+      e.milestone = {
+        headline: `${returnYear - y0}年ぶりのA級復帰`,
+        season: s.season,
+        season_label: s.season_label,
+      };
+    }
+  }
+}
+
+/** 最新年度に節目(milestone)があればそれを返す。トップ/結果ページのお知らせ表示用 */
+export function latestMilestone(seasons: SeasonData[]): PromotionMilestone | null {
+  const latest = seasons[0];
+  if (!latest) return null;
+  return latest.events.find(e => e.milestone)?.milestone ?? null;
 }
 
 // ==== 現役団体戦 昇降級推移(LeagueTrend)用の集計 ====
