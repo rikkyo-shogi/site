@@ -43,6 +43,27 @@
     },
     {
       "level": "regional",
+      "type": "individual",
+      "name": "春季個人戦",
+      "division": null,
+      "season_half": "spring",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 4,
+          "best_result": "ベスト64",
+          "rank": null
+        }
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
       "type": "team",
       "name": "秋季団体戦",
       "division": "C1級",
@@ -79,6 +100,27 @@
           "venue": "東京理科大学"
         }
       ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "秋季個人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 4,
+          "best_result": "ベスト16",
+          "rank": null
+        }
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
     }
   ]
 }

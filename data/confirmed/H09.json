@@ -43,6 +43,27 @@
     },
     {
       "level": "regional",
+      "type": "individual",
+      "name": "春季個人戦",
+      "division": null,
+      "season_half": "spring",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 3,
+          "best_result": "ベスト32",
+          "rank": null
+        }
+      ],
+      "national_qualification": "芹田修が東日本大会に出場（2回戦）",
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
       "type": "team",
       "name": "秋季団体戦",
       "division": "B2級",
