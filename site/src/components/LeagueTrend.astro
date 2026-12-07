@@ -373,6 +373,18 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
     const wrap = canvas.parentElement as HTMLElement | null;
     wrap?.style.setProperty('--lt-slot-count', String(chartLabels.length));
 
+    // 各季の点(列)をクリックすると、その年度の結果セクション(SeasonSection の id=年度コード)へ
+    // スクロールする。タッチ操作では1回目のタップでツールチップを見せ、同じ列をもう一度タップしたら移動する
+    // (1回目で即移動すると順位を確認できないため)。次期リーグ(予測)や未収集期間は対象外。
+    const seasonAnchor = (i: number): HTMLElement | null => {
+      if (i < 0 || i >= labels.length) return null;
+      return document.getElementById(labels[i].slice(0, -1));
+    };
+    let lastPointerType = 'mouse';
+    let armedIndex = -1;
+    canvas.addEventListener('pointerdown', (e) => { lastPointerType = e.pointerType || 'mouse'; });
+    const isTouch = () => lastPointerType === 'touch' || lastPointerType === 'pen';
+
     new Chart(canvas, {
       type: 'line',
       data: {
@@ -402,6 +414,18 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
         // top はA級点の上に順位ラベルを描くための余白(C2点の下側の余白は y 軸の min で確保する)
         layout: { padding: { left: 4, right: 10, top: 26, bottom: 0 } },
         interaction: { mode: 'index', intersect: false },
+        onHover: (evt, elements) => {
+          const i = elements[0]?.index ?? -1;
+          (evt.native?.target as HTMLElement | undefined)?.style.setProperty('cursor', seasonAnchor(i) ? 'pointer' : 'default');
+        },
+        onClick: (_evt, elements) => {
+          const i = elements[0]?.index ?? -1;
+          const target = seasonAnchor(i);
+          if (!target) { armedIndex = -1; return; }
+          if (isTouch() && armedIndex !== i) { armedIndex = i; return; }
+          armedIndex = -1;
+          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        },
         animation: reduceMotion ? false : { duration: 700, easing: 'easeOutQuart' },
         scales: {
           y: {
@@ -452,6 +476,9 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
             cornerRadius: 8,
             displayColors: false,
             caretSize: 6,
+            footerColor: '#b9a6d6',
+            footerFont: { size: 10, weight: 'normal' },
+            footerMarginTop: 6,
             // 複数の「島」データセットに分割しているため、その点を実際に受け持つ
             // データセットからのみツールチップを出す(重複表示を防ぐ)。次期リーグの
             // 終端点のみ例外的に許可する。
@@ -473,6 +500,11 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
                 else if (isRunnerUp(p)) parts.push('◆準優勝');
                 else if (p.promotion === '降級') parts.push('▼降級');
                 return parts.join(' / ');
+              },
+              footer: (items) => {
+                const i = items[0]?.dataIndex ?? -1;
+                if (!seasonAnchor(i)) return '';
+                return isTouch() ? 'もう一度タップでこの年度の結果へ' : 'クリックでこの年度の結果へ';
               },
             },
           },
