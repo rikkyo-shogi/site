@@ -11,6 +11,8 @@ export interface RikkyoResult {
   board_wins?: number | null;
   promotion: '昇級' | '降級' | null;
   note: string;
+  /** 特筆したい出来事(例: 3年ぶりに勝ち点を獲得)。note より目立たせ、節目バナーよりは控えめに表示 */
+  highlight?: string | null;
 }
 
 export interface RikkyoPlayer {

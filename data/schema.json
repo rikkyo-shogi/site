@@ -120,7 +120,11 @@
           "type": ["string", "null"],
           "enum": ["昇級", "降級", null]
         },
-        "note": { "type": "string" }
+        "note": { "type": "string" },
+        "highlight": {
+          "type": ["string", "null"],
+          "description": "その大会で特筆したい出来事(例: 3年ぶりに勝ち点を獲得)。結果行に note より目立つ形で表示する。節目バナー(A級昇級等)ほどではない扱い"
+        }
       }
     },
     "RikkyoPlayer": {
