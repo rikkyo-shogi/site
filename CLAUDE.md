@@ -60,6 +60,8 @@
 - 新しい `source_type` 値を使う場合は `data/schema.json` の enum への追記と `requirements.md` §5 の更新が必要
 - ローカルでのスキーマ検証（関東）:
   `python3 -c "import json,jsonschema,sys; from pathlib import Path; schema=json.loads(Path('data/schema.json').read_text()); [print('FAIL',f.name) or sys.exit(1) for f in sorted(Path('data/confirmed').glob('*.json')) if list(jsonschema.Draft7Validator(schema).iter_errors(json.loads(f.read_text())))]"`
+- ローカルでのデータ整合性チェック（関東）: `python3 scraper/check_data.py`（CI の validate.yml でも実行。括弧の不釣り合い・勝数とスコア合計・
+  双方のスコア合計＝盤数・立教の成績と対戦表の一致を検査）。公式表どおりの食い違いなど既知のものは `scraper/check_data_exceptions.json` に登録して除外する
 - ローカルでのスキーマ検証（社団戦）: 同様のワンライナーで `data/schema.json`→`data/shadan/schema.json`、`data/confirmed`→`data/shadan/confirmed` に置き換えて実行
 - 社団戦の歴代成績は `scraper/build_shadan_history.py` の `RECORDS`（目視確認済みの確定値）から `data/shadan/confirmed/*.json` を生成する。修正時はこのファイルを編集して再実行すること（JSONを直接手編集しない）
 - 個人（実名・レーティング）データは本人の同意がない限りリポジトリにコミットしない（`requirements.md` §5 の `shadan_pdf` 説明・ROADMAP §2-2）。

@@ -6,11 +6,15 @@ on:
       - 'data/confirmed/**'
       - 'data/schema.json'
       - 'data/shadan/**'
+      - 'scraper/check_data.py'
+      - 'scraper/check_data_exceptions.json'
   pull_request:
     paths:
       - 'data/confirmed/**'
       - 'data/schema.json'
       - 'data/shadan/**'
+      - 'scraper/check_data.py'
+      - 'scraper/check_data_exceptions.json'
 
 jobs:
   validate:
@@ -42,6 +46,10 @@ jobs:
               sys.exit(1)
           print(f'All {len(list(Path(\"data/confirmed\").glob(\"*.json\")))} files valid.')
           "
+      # スキーマでは拾えない不整合(括弧の不釣り合い・勝数とスコア合計・双方のスコア合計=盤数・
+      # 立教の成績と対戦表の一致)を検査する。既知の例外は scraper/check_data_exceptions.json
+      - name: Check data consistency
+        run: python3 scraper/check_data.py
       - name: Validate shadan JSON files
         run: |
           python3 -c "
