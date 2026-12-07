@@ -39,15 +39,28 @@
           "date": "平成3年5月12日",
           "venue": "東京理科大学"
         }
-      ],
+      ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "春季個人戦",
+      "division": null,
+      "season_half": "spring",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
       "rikkyo_players": [
         {
           "name": "森克文",
           "grade": 4,
-          "best_result": "個人戦ベスト64",
+          "best_result": "ベスト64",
           "rank": null
         }
-      ]
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
     },
     {
       "level": "regional",
@@ -86,15 +99,28 @@
           "date": "平成3年10月27日",
           "venue": "東京理科大学"
         }
-      ],
+      ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "秋季個人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
       "rikkyo_players": [
         {
           "name": "森克文",
           "grade": 4,
-          "best_result": "個人戦ベスト64",
+          "best_result": "ベスト64",
           "rank": null
         }
-      ]
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
     }
   ]
 }

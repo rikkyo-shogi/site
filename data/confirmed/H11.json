@@ -419,18 +419,33 @@
       },
       "rikkyo_players": [
         {
-          "name": "後藤聡",
-          "grade": 3,
-          "best_result": "個人戦ベスト16",
-          "rank": null
-        },
-        {
           "name": "池上壮一郎",
           "grade": 1,
           "best_result": "団体戦全勝",
           "rank": null
         }
       ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "秋季個人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "後藤聡",
+          "grade": 3,
+          "best_result": "ベスト16",
+          "rank": null
+        }
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
     }
   ]
 }

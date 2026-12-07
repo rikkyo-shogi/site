@@ -42,18 +42,33 @@
       ],
       "rikkyo_players": [
         {
-          "name": "近藤英明",
-          "grade": 3,
-          "best_result": "個人戦ベスト64",
-          "rank": null
-        },
-        {
           "name": "鈴木洋寿",
           "grade": 3,
           "best_result": "団体戦全勝",
           "rank": null
         }
       ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "春季個人戦",
+      "division": null,
+      "season_half": "spring",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "近藤英明",
+          "grade": 3,
+          "best_result": "ベスト64",
+          "rank": null
+        }
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
     },
     {
       "level": "regional",

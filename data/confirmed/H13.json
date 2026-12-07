@@ -195,15 +195,9 @@
       },
       "rikkyo_players": [
         {
-          "name": "後藤聡",
-          "grade": 5,
-          "best_result": "個人戦ベスト8、学生名人戦(1回戦)",
-          "rank": null
-        },
-        {
           "name": "小木曽正訓",
           "grade": 1,
-          "best_result": "個人戦ベスト64、東日本大会出場(ベスト8)、団体戦全勝",
+          "best_result": "団体戦全勝",
           "rank": null
         },
         {
@@ -213,6 +207,33 @@
           "rank": null
         }
       ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "春季個人戦",
+      "division": null,
+      "season_half": "spring",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "後藤聡",
+          "grade": 5,
+          "best_result": "ベスト8",
+          "rank": null
+        },
+        {
+          "name": "小木曽正訓",
+          "grade": 1,
+          "best_result": "ベスト64",
+          "rank": null
+        }
+      ],
+      "national_qualification": "後藤聡が学生名人戦に出場（1回戦）／小木曽正訓が東日本大会に出場（ベスト8）",
+      "confidence": "confirmed"
     },
     {
       "level": "regional",
@@ -423,30 +444,45 @@
       },
       "rikkyo_players": [
         {
-          "name": "後藤聡",
-          "grade": 5,
-          "best_result": "個人戦ベスト32",
-          "rank": null
-        },
-        {
-          "name": "藤井淳",
-          "grade": 3,
-          "best_result": "個人戦ベスト64",
-          "rank": null
-        },
-        {
-          "name": "渡辺諒",
-          "grade": 1,
-          "best_result": "個人戦ベスト64",
-          "rank": null
-        },
-        {
           "name": "小木曽正訓",
           "grade": 1,
           "best_result": "団体戦全勝",
           "rank": null
         }
       ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "秋季個人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "後藤聡",
+          "grade": 5,
+          "best_result": "ベスト32",
+          "rank": null
+        },
+        {
+          "name": "藤井淳",
+          "grade": 3,
+          "best_result": "ベスト64",
+          "rank": null
+        },
+        {
+          "name": "渡辺諒",
+          "grade": 1,
+          "best_result": "ベスト64",
+          "rank": null
+        }
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
     }
   ]
 }

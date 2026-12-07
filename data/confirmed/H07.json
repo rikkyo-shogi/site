@@ -85,14 +85,29 @@
           "grade": 1,
           "best_result": "団体戦全勝",
           "rank": null
-        },
+        }
+      ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "秋季個人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
         {
           "name": "酒寄陽平",
           "grade": 2,
-          "best_result": "個人戦ベスト64",
+          "best_result": "ベスト64",
           "rank": null
         }
-      ]
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
     }
   ]
 }
