@@ -15,9 +15,9 @@
       "rikkyo_present": true,
       "rikkyo_result": {
         "rank": 3,
-        "wins": 6,
+        "wins": 5,
         "losses": null,
-        "points": 6,
+        "points": 5,
         "board_wins": 29,
         "promotion": null,
         "note": ""
@@ -44,10 +44,31 @@
         {
           "name": "芹田修",
           "grade": 2,
-          "best_result": "個人戦ベスト16、学生名人戦出場(2回戦)、団体戦全勝",
+          "best_result": "団体戦全勝",
           "rank": null
         }
       ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "春季個人戦",
+      "division": null,
+      "season_half": "spring",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 2,
+          "best_result": "ベスト16",
+          "rank": null
+        }
+      ],
+      "national_qualification": "芹田修が学生名人戦に出場（2回戦）",
+      "confidence": "confirmed"
     },
     {
       "level": "regional",
@@ -62,10 +83,10 @@
       "rikkyo_present": true,
       "rikkyo_result": {
         "rank": 1,
-        "wins": 3,
+        "wins": 7,
         "losses": null,
-        "points": 3,
-        "board_wins": 22,
+        "points": 7,
+        "board_wins": 39,
         "promotion": "昇級",
         "note": ""
       },
@@ -91,7 +112,7 @@
         {
           "name": "芹田修",
           "grade": 2,
-          "best_result": "個人戦ベスト16、団体戦全勝",
+          "best_result": "団体戦全勝",
           "rank": null
         },
         {
@@ -101,6 +122,27 @@
           "rank": null
         }
       ]
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "秋季個人戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": null,
+      "source_url": "#",
+      "source_type": "manual",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 2,
+          "best_result": "ベスト16",
+          "rank": null
+        }
+      ],
+      "national_qualification": null,
+      "confidence": "confirmed"
     }
   ]
 }
