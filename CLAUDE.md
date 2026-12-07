@@ -9,6 +9,7 @@
 .
 ├── requirements.md      # 要件定義書 + データ仕様 + 実装状況（更新はこちらに）
 ├── ROADMAP.md           # 将来構想・未確定アイデア（確定したらrequirements.mdへ反映）
+├── review-findings.md   # 指摘事項まとめ（レビュー等で見つけたが、その場では直さなかった指摘）
 ├── data/
 │   ├── confirmed/       # 関東大会 確定データ（*.json、schema.jsonでCI検証。H01〜H16・H21〜R08）
 │   ├── picture/         # 部内アルバム写真（H01〜H13の団体戦結果の原本。個人情報のためgitignore済み・未コミット、ローカルのみ）
