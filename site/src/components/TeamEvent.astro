@@ -196,7 +196,9 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
   .match-note { font-size: 0.75rem; color: #666; margin-left: 0.2rem; }
   .walkover { font-size: 0.72rem; color: #888; }
   .milestone-banner {
-    margin: -0.2rem 0 0.6rem; padding: 0.55rem 0.8rem; border-radius: 6px;
+    /* カード枠のスタイル(.event-card)は result/index.astro 側にあり実際には未適用で、カード間に余白が無い。
+       負のマージンだと直前のカードの出典リンクに重なるため、上に余白を取る */
+    margin: 0.9rem 0 0.6rem; padding: 0.55rem 0.8rem; border-radius: 6px;
     background: linear-gradient(90deg, #541a86, #8a3fc4); color: #fff;
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem;
   }
