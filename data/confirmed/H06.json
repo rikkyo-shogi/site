@@ -15,9 +15,10 @@
       "rikkyo_present": true,
       "rikkyo_result": {
         "rank": 3,
-        "wins": 28,
+        "wins": 4,
         "losses": null,
         "points": 4,
+        "board_wins": 28,
         "promotion": null,
         "note": ""
       },
@@ -53,9 +54,10 @@
       "rikkyo_present": true,
       "rikkyo_result": {
         "rank": 5,
-        "wins": 19.5,
+        "wins": 1,
         "losses": null,
         "points": 1,
+        "board_wins": 19.5,
         "promotion": null,
         "note": ""
       },

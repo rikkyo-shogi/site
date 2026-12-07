@@ -17,7 +17,8 @@
         "rank": 12,
         "wins": 0,
         "losses": null,
-        "points": 5,
+        "points": 0,
+        "board_wins": 5,
         "promotion": null,
         "note": ""
       },
@@ -70,8 +71,8 @@
               6.0,
               7.0
             ],
-            "wins": 11.0,
-            "points": 71.0,
+            "wins": 71.0,
+            "points": 11.0,
             "rank": 1,
             "promotion": "昇級"
           },
@@ -92,8 +93,8 @@
               4.0,
               7.0
             ],
-            "wins": 6.0,
-            "points": 40.0,
+            "wins": 40.0,
+            "points": 6.0,
             "rank": 6,
             "promotion": null
           },
@@ -114,8 +115,8 @@
               7.0,
               7.0
             ],
-            "wins": 8.0,
-            "points": 52.0,
+            "wins": 52.0,
+            "points": 8.0,
             "rank": 4,
             "promotion": null
           },
@@ -136,8 +137,8 @@
               6.0,
               7.0
             ],
-            "wins": 9.0,
-            "points": 54.0,
+            "wins": 54.0,
+            "points": 9.0,
             "rank": 3,
             "promotion": null
           },
@@ -158,8 +159,8 @@
               6.0,
               6.0
             ],
-            "wins": 4.0,
-            "points": 38.0,
+            "wins": 38.0,
+            "points": 4.0,
             "rank": 8,
             "promotion": null
           },
@@ -180,8 +181,8 @@
               5.0,
               5.0
             ],
-            "wins": 6.0,
-            "points": 41.0,
+            "wins": 41.0,
+            "points": 6.0,
             "rank": 5,
             "promotion": null
           },
@@ -202,8 +203,8 @@
               5.0,
               7.0
             ],
-            "wins": 4.0,
-            "points": 26.0,
+            "wins": 26.0,
+            "points": 4.0,
             "rank": 9,
             "promotion": null
           },
@@ -224,8 +225,8 @@
               6.0,
               7.0
             ],
-            "wins": 5.0,
-            "points": 39.0,
+            "wins": 39.0,
+            "points": 5.0,
             "rank": 7,
             "promotion": null
           },
@@ -246,8 +247,8 @@
               6.0,
               7.0
             ],
-            "wins": 2.0,
-            "points": 19.0,
+            "wins": 19.0,
+            "points": 2.0,
             "rank": 10,
             "promotion": null
           },
@@ -268,8 +269,8 @@
               6.0,
               7.0
             ],
-            "wins": 10.0,
-            "points": 55.0,
+            "wins": 55.0,
+            "points": 10.0,
             "rank": 2,
             "promotion": "昇級"
           },
@@ -290,8 +291,8 @@
               null,
               3.0
             ],
-            "wins": 0.0,
-            "points": 14.0,
+            "wins": 14.0,
+            "points": 0.0,
             "rank": 11,
             "promotion": null
           },
@@ -312,8 +313,8 @@
               2.0,
               null
             ],
-            "wins": 0.0,
-            "points": 5.0,
+            "wins": 5.0,
+            "points": 0.0,
             "rank": 12,
             "promotion": null
           }

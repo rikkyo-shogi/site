@@ -114,7 +114,8 @@
         "rank": { "type": ["integer", "null"] },
         "wins": { "type": ["number", "null"] },
         "losses": { "type": ["integer", "null"] },
-        "points": { "type": ["integer", "null"] },
+        "points": { "type": ["number", "null"] },
+        "board_wins": { "type": ["number", "null"] },
         "promotion": {
           "type": ["string", "null"],
           "enum": ["昇級", "降級", null]

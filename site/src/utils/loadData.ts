@@ -5,7 +5,10 @@ export interface RikkyoResult {
   rank: number | null;
   wins: number | null;
   losses: number | null;
+  /** 勝点(チームマッチの勝利数) */
   points: number | null;
+  /** 勝数(個人戦局の合計勝利数) */
+  board_wins?: number | null;
   promotion: '昇級' | '降級' | null;
   note: string;
 }

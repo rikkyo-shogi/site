@@ -15,9 +15,10 @@
       "rikkyo_present": true,
       "rikkyo_result": {
         "rank": 7,
-        "wins": 16,
+        "wins": 2,
         "losses": null,
         "points": 2,
+        "board_wins": 16,
         "promotion": "降級",
         "note": ""
       },
@@ -230,9 +231,10 @@
       "rikkyo_present": true,
       "rikkyo_result": {
         "rank": 7,
-        "wins": 19,
+        "wins": 1,
         "losses": null,
         "points": 1,
+        "board_wins": 19,
         "promotion": "降級",
         "note": ""
       },

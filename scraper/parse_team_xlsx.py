@@ -6,7 +6,7 @@ from pathlib import Path
 import openpyxl
 
 from common import is_rikkyo, logger
-from parse_team import DIVISION_RE, PROMOTION_KEYWORDS, _normalize_division
+from parse_team import DIVISION_RE, PROMOTION_KEYWORDS, _normalize_division, split_points_board
 
 
 def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
@@ -63,23 +63,25 @@ def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
             try:
                 if rank_raw is not None:
                     rank = rank_raw
-                    points = clean_nums[-1] if clean_nums else None
-                    wins_matches = clean_nums[-2] if len(clean_nums) >= 2 else None
+                    a = clean_nums[-2] if len(clean_nums) >= 2 else None
+                    b = clean_nums[-1] if clean_nums else None
                 else:
                     rank = clean_nums[-1]
-                    points = clean_nums[-2] if len(clean_nums) >= 2 else None
-                    wins_matches = clean_nums[-3] if len(clean_nums) >= 3 else None
+                    a = clean_nums[-3] if len(clean_nums) >= 3 else None
+                    b = clean_nums[-2] if len(clean_nums) >= 2 else None
+                points, board_wins = split_points_board(a, b)
             except (IndexError, ValueError):
                 logger.warning("Excel立教行の解析失敗: %s", cells[:8])
                 continue
 
-            logger.info("立教発見(XLSX): %s %s rank=%s wins=%s points=%s promo=%s",
-                        event_name, division or "?", rank, wins_matches, points, promotion)
+            logger.info("立教発見(XLSX): %s %s rank=%s points=%s board_wins=%s promo=%s",
+                        event_name, division or "?", rank, points, board_wins, promotion)
             return {"division": division, "result": {
                 "rank": rank,
-                "wins": wins_matches,
+                "wins": points,
                 "losses": None,
                 "points": points,
+                "board_wins": board_wins,
                 "promotion": promotion,
                 "note": "",
             }}

@@ -55,25 +55,39 @@ def _parse_rikkyo_row(tokens: list[str]) -> dict | None:
         promotion = "昇級" if "昇" in m.group(2) else "降級"
         tokens = tokens[:-1] + [m.group(1)]
 
-    # 以降: [...scores...] 勝数 勝点 順位
+    # 以降: [...scores...] 勝点 勝数 順位(統計2列の並びは split_points_board で吸収)
     if len(tokens) < 3:
         return None
 
     try:
         rank = int(tokens[-1])
-        points = int(tokens[-2])    # 勝点(ボード合計)
-        wins_matches = int(tokens[-3])  # 勝数(試合勝数)
+        points, board_wins = split_points_board(int(tokens[-3]), int(tokens[-2]))
     except (ValueError, IndexError):
         return None
 
     return {
         "rank": rank,
-        "wins": wins_matches,
+        "wins": points,          # チームマッチの勝ち数(=勝点)
         "losses": None,
-        "points": points,
+        "points": points,        # 勝点
+        "board_wins": board_wins,  # 勝数
         "promotion": promotion,
         "note": "",
     }
+
+
+
+def split_points_board(a, b):
+    """対戦表の統計2列(並び順は資料により異なる)から (勝点, 勝数) を返す。
+
+    勝点 = チームマッチの勝利数、勝数 = 個人戦局の合計勝利数。1マッチ勝つには局の過半数を
+    取る必要があるため常に 勝数 >= 勝点 となる。関東連盟の表は実際には「勝点・勝数・順位」の
+    順だが、かつて「勝数・勝点・順位」と誤認して H21〜R07 の値を取り違えたため(2026-12 修正)、
+    列順に依存せず大小関係で判定する。
+    """
+    if a is None or b is None:
+        return a, b
+    return (a, b) if a <= b else (b, a)
 
 
 DIVISION_RE = re.compile(
@@ -194,28 +208,28 @@ def parse_team_html(html_path: Path, event_name: str) -> dict | None:
                         promotion = n
 
                 if rank_raw is not None:
-                    # 順位が別セル(rank_raw)に入っている場合:
-                    # clean_nums は [...scores, 勝数, 勝点]
+                    # 順位が別セル(rank_raw)に入っている場合: clean_nums は [...scores, 勝点, 勝数]
                     rank = rank_raw
-                    points = clean_nums[-1] if clean_nums else None
-                    wins_matches = clean_nums[-2] if len(clean_nums) >= 2 else None
+                    a = clean_nums[-2] if len(clean_nums) >= 2 else None
+                    b = clean_nums[-1] if clean_nums else None
                 else:
-                    # 順位が clean_nums の末尾にある場合:
-                    # clean_nums は [...scores, 勝数, 勝点, 順位]
+                    # 順位が clean_nums の末尾にある場合: clean_nums は [...scores, 勝点, 勝数, 順位]
                     rank = clean_nums[-1]
-                    points = clean_nums[-2] if len(clean_nums) >= 2 else None
-                    wins_matches = clean_nums[-3] if len(clean_nums) >= 3 else None
+                    a = clean_nums[-3] if len(clean_nums) >= 3 else None
+                    b = clean_nums[-2] if len(clean_nums) >= 2 else None
+                points, board_wins = split_points_board(a, b)
             except (ValueError, IndexError):
                 logger.warning("HTML立教行の解析失敗: %s", cells[:8])
                 continue
 
-            logger.info("立教発見(HTML): %s %s rank=%s wins=%s points=%s",
-                        event_name, division or "?", rank, wins_matches, points)
+            logger.info("立教発見(HTML): %s %s rank=%s points=%s board_wins=%s",
+                        event_name, division or "?", rank, points, board_wins)
             return {"division": division, "result": {
                 "rank": rank,
-                "wins": wins_matches,
+                "wins": points,
                 "losses": None,
                 "points": points,
+                "board_wins": board_wins,
                 "promotion": promotion,
                 "note": "",
             }}
@@ -298,20 +312,21 @@ def _build_table_row_pdf(tokens: list, seeding: int, n_teams: int) -> dict | Non
         # ランクが末尾トークンに埋め込まれていた場合: 残りは scores + wins + points
         if len(values) < 2:
             return None
-        points = _to_float_val(str(values[-1]))
-        wins = _to_float_val(str(values[-2])) if len(values) >= 3 else None
+        points, wins = split_points_board(
+            _to_float_val(str(values[-2])) if len(values) >= 3 else None,
+            _to_float_val(str(values[-1])))
         raw_scores = [_to_float_val(str(v)) for v in values[:-2]] if len(values) >= 3 else [_to_float_val(str(v)) for v in values[:-1]]
         rank = rank_embedded
     else:
         # 通常形式: 右端3つが wins, points, rank
         if len(values) < 3:
             return None
-        rank_raw, points_raw, wins_raw = str(values[-1]), str(values[-2]), str(values[-3])
+        rank_raw = str(values[-1])
         rank, promo2 = _parse_promotion(rank_raw)
         if promo2:
             promotion = promo2
-        points = _to_float_val(points_raw)
-        wins = _to_float_val(wins_raw)
+        # 統計2列は資料上「勝点・勝数」の順。rows[].wins=勝数、rows[].points=勝点(requirements §5)
+        points, wins = split_points_board(_to_float_val(str(values[-3])), _to_float_val(str(values[-2])))
         raw_scores = [_to_float_val(str(v)) for v in values[:-3]]
 
     # PDF: 対角線セルなし → seeding-1 の位置に None を挿入
@@ -329,8 +344,9 @@ def _build_table_row_html(cells: list, seeding: int, n_teams: int) -> dict | Non
     if len(stats) < 2:
         return None
     rank, promotion = _parse_promotion(str(stats[-1]))
-    points = _to_float_val(str(stats[-2])) if len(stats) >= 2 else None
-    wins = _to_float_val(str(stats[-3])) if len(stats) >= 3 else None
+    points, wins = split_points_board(
+        _to_float_val(str(stats[-3])) if len(stats) >= 3 else None,
+        _to_float_val(str(stats[-2])) if len(stats) >= 2 else None)
     full_scores: list = []
     for s in raw_scores_str:
         sv = str(s)

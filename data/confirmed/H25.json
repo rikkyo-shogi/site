@@ -144,7 +144,8 @@
         "rank": 5,
         "wins": 3,
         "losses": null,
-        "points": 25,
+        "points": 3,
+        "board_wins": 25,
         "promotion": null,
         "note": ""
       },
@@ -250,8 +251,8 @@
               3.0,
               6.0
             ],
-            "wins": 6.0,
-            "points": 33.0,
+            "wins": 33.0,
+            "points": 6.0,
             "rank": 1,
             "promotion": "昇級"
           },
@@ -268,8 +269,8 @@
               3.0,
               5.0
             ],
-            "wins": 4.0,
-            "points": 24.0,
+            "wins": 24.0,
+            "points": 4.0,
             "rank": 4,
             "promotion": null
           },
@@ -286,8 +287,8 @@
               2.0,
               5.0
             ],
-            "wins": 3.0,
-            "points": 25.0,
+            "wins": 25.0,
+            "points": 3.0,
             "rank": 5,
             "promotion": null
           },
@@ -304,8 +305,8 @@
               4.0,
               7.0
             ],
-            "wins": 6.0,
-            "points": 33.0,
+            "wins": 33.0,
+            "points": 6.0,
             "rank": 2,
             "promotion": "昇級"
           },
@@ -322,8 +323,8 @@
               3.0,
               3.0
             ],
-            "wins": 0.0,
-            "points": 17.0,
+            "wins": 17.0,
+            "points": 0.0,
             "rank": 8,
             "promotion": "降級"
           },
@@ -340,8 +341,8 @@
               2.0,
               4.0
             ],
-            "wins": 2.0,
-            "points": 20.0,
+            "wins": 20.0,
+            "points": 2.0,
             "rank": 6,
             "promotion": null
           },
@@ -358,8 +359,8 @@
               null,
               4.0
             ],
-            "wins": 6.0,
-            "points": 29.0,
+            "wins": 29.0,
+            "points": 6.0,
             "rank": 3,
             "promotion": null
           },
@@ -376,8 +377,8 @@
               3.0,
               null
             ],
-            "wins": 1.0,
-            "points": 15.0,
+            "wins": 15.0,
+            "points": 1.0,
             "rank": 7,
             "promotion": "降級"
           }
@@ -633,7 +634,8 @@
         "rank": 2,
         "wins": 5,
         "losses": null,
-        "points": 28,
+        "points": 5,
+        "board_wins": 28,
         "promotion": "昇級",
         "note": ""
       },
@@ -723,8 +725,8 @@
               2.0,
               5.0
             ],
-            "wins": 5.0,
-            "points": 28.0,
+            "wins": 28.0,
+            "points": 5.0,
             "rank": 1,
             "promotion": "昇級"
           },
@@ -741,8 +743,8 @@
               5.0,
               3.0
             ],
-            "wins": 4.0,
-            "points": 26.0,
+            "wins": 26.0,
+            "points": 4.0,
             "rank": 4,
             "promotion": null
           },
@@ -759,8 +761,8 @@
               4.0,
               2.0
             ],
-            "wins": 3.0,
-            "points": 23.0,
+            "wins": 23.0,
+            "points": 3.0,
             "rank": 6,
             "promotion": null
           },
@@ -777,8 +779,8 @@
               6.0,
               4.0
             ],
-            "wins": 4.0,
-            "points": 27.0,
+            "wins": 27.0,
+            "points": 4.0,
             "rank": 3,
             "promotion": null
           },
@@ -795,8 +797,8 @@
               5.0,
               5.0
             ],
-            "wins": 5.0,
-            "points": 28.0,
+            "wins": 28.0,
+            "points": 5.0,
             "rank": 2,
             "promotion": "昇級"
           },
@@ -813,8 +815,8 @@
               5.0,
               1.0
             ],
-            "wins": 2.0,
-            "points": 20.0,
+            "wins": 20.0,
+            "points": 2.0,
             "rank": 7,
             "promotion": "降級"
           },
@@ -831,8 +833,8 @@
               null,
               3.0
             ],
-            "wins": 1.0,
-            "points": 18.0,
+            "wins": 18.0,
+            "points": 1.0,
             "rank": 8,
             "promotion": "降級"
           },
@@ -849,8 +851,8 @@
               4.0,
               null
             ],
-            "wins": 4.0,
-            "points": 26.0,
+            "wins": 26.0,
+            "points": 4.0,
             "rank": 5,
             "promotion": null
           }
