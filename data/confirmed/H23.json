@@ -496,14 +496,14 @@
       "rikkyo_result": null,
       "rikkyo_players": [
         {
-          "name": "吉田",
-          "grade": null,
+          "name": "吉田 隼",
+          "grade": 1,
           "best_result": "ベスト8",
           "rank": null
         },
         {
-          "name": "大平",
-          "grade": null,
+          "name": "大平 健太",
+          "grade": 1,
           "best_result": "ベスト32",
           "rank": null
         },
@@ -560,20 +560,20 @@
       "rikkyo_result": null,
       "rikkyo_players": [
         {
-          "name": "吉田",
-          "grade": null,
+          "name": "吉田 隼",
+          "grade": 1,
           "best_result": "準優勝",
           "rank": null
         },
         {
-          "name": "大平",
-          "grade": null,
+          "name": "大平 健太",
+          "grade": 1,
           "best_result": "3位",
           "rank": null
         },
         {
-          "name": "久保田",
-          "grade": null,
+          "name": "久保田 耕介",
+          "grade": 3,
           "best_result": "ベスト32",
           "rank": null
         }
@@ -696,6 +696,80 @@
             "round": null,
             "walkover": null,
             "note": "大平 吉田 唐澤 小金沢 伴勝ち　松永抜け"
+          }
+        ],
+        "players": [],
+        "comment": ""
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "individual",
+      "name": "春季個人戦",
+      "division": null,
+      "season_half": "spring",
+      "date": "平成23年4月17日(日)・24日(日)",
+      "venue": null,
+      "source_url": "https://web.archive.org/web/20201021124335/https://sites.google.com/site/rikkyoshogiclub/result/2011s",
+      "source_type": "club_html",
+      "rikkyo_present": true,
+      "rikkyo_players": [
+        {
+          "name": "久保田 耕介",
+          "grade": 3,
+          "best_result": "ベスト64",
+          "rank": null
+        },
+        {
+          "name": "大平 健太",
+          "grade": 1,
+          "best_result": "ベスト64",
+          "rank": null
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "team",
+      "name": "王座戦選抜トーナメント",
+      "division": null,
+      "season_half": "autumn",
+      "date": "平成23年11月6日(日)",
+      "venue": null,
+      "source_url": "https://web.archive.org/web/20201021124334/https://sites.google.com/site/rikkyoshogiclub/result/2011f",
+      "source_type": "club_html",
+      "rikkyo_present": true,
+      "rikkyo_result": {
+        "rank": null,
+        "wins": null,
+        "losses": null,
+        "points": null,
+        "promotion": null,
+        "note": "C1級1位として出場"
+      },
+      "rikkyo_players": [],
+      "bbs_detail": {
+        "source_url": "https://web.archive.org/web/20201021124334/https://sites.google.com/site/rikkyoshogiclub/result/2011f",
+        "is_official": true,
+        "opponents": [],
+        "matches": [
+          {
+            "opponent": "高崎経済大学（C2級1位）",
+            "rikkyo_score": 7,
+            "opponent_score": 0,
+            "result": "勝ち",
+            "round": "1回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "早稲田大学（A級2位）",
+            "rikkyo_score": 2,
+            "opponent_score": 5,
+            "result": "負け",
+            "round": "2回戦",
+            "walkover": null
           }
         ],
         "players": [],

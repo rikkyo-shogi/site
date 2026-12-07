@@ -36,6 +36,10 @@ const sourceLabel = event.source_type.startsWith('kanto') ? '関東大学将棋�
     </ul>
   )}
 
+  {event.national_qualification && (
+    <div class="national-qualification">🏆 {event.national_qualification}</div>
+  )}
+
   {bbs && bbs.players.length > 0 && players.length === 0 && (
     <ul class="player-list">
       {bbs.players.map(p => (
@@ -56,6 +60,7 @@ const sourceLabel = event.source_type.startsWith('kanto') ? '関東大学将棋�
 </div>
 
 <style>
+  .national-qualification { margin-top: 0.4rem; font-size: 0.8rem; color: #541a86; font-weight: bold; }
   .source-link { margin-top: 0.4rem; font-size: 0.75rem; }
   .source-link a { color: #888; }
   .source-link a:hover { color: #541a86; }

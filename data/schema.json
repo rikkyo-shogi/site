@@ -161,8 +161,8 @@
       "additionalProperties": false,
       "properties": {
         "opponent": { "type": "string" },
-        "rikkyo_score": { "type": ["integer", "null"] },
-        "opponent_score": { "type": ["integer", "null"] },
+        "rikkyo_score": { "type": ["number", "null"] },
+        "opponent_score": { "type": ["number", "null"] },
         "result": {
           "type": "string",
           "enum": ["勝ち", "負け", "引分"]

@@ -15,6 +15,8 @@ const sourceLabel = event.source_type.startsWith('kanto') ? '関東大学将棋�
   : event.source_type === 'club_html' ? '(旧)部サイト'
   : '全国連盟';
 
+// bbs_detail は掲示板以外(旧部サイトの Google Sites 等)由来のこともあるため、リンク先で出典名を切り替える
+const bbsSourceLabel = bbs && /sites\.google\.com|web\.archive\.org|rikkyo\.ac\.jp/.test(bbs.source_url) ? '(旧)部サイト' : '掲示板';
 const rikkyoRow = kt?.rows.find(r => r.team.includes('立教'));
 // 団体戦の全勝者（rikkyo_players[].best_result に「団体戦全勝」を含む部員）
 const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.includes('団体戦全勝'));
@@ -138,7 +140,7 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
         </div>
       )}
       {bbs.comment && <p class="bbs-comment">{bbs.comment}</p>}
-      <p class="bbs-source">出典: <a href={bbs.source_url} target="_blank" rel="noopener">掲示板</a></p>
+      <p class="bbs-source">出典: <a href={bbs.source_url} target="_blank" rel="noopener">{bbsSourceLabel}</a></p>
     </div>
   )}
 

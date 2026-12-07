@@ -625,6 +625,164 @@
           "venue": "日本大学商学部"
         }
       ]
+    },
+    {
+      "level": "regional",
+      "type": "team",
+      "name": "春季古豪新鋭戦",
+      "division": null,
+      "season_half": "spring",
+      "date": "平成26年6月8日(日)・15日(日)",
+      "venue": null,
+      "source_url": "https://web.archive.org/web/20201021124332/https://sites.google.com/site/rikkyoshogiclub/result/2014s",
+      "source_type": "club_html",
+      "rikkyo_present": true,
+      "rikkyo_result": {
+        "rank": 25,
+        "wins": null,
+        "losses": null,
+        "points": null,
+        "promotion": null,
+        "note": "（全54チーム）"
+      },
+      "rikkyo_players": [],
+      "bbs_detail": {
+        "source_url": "https://web.archive.org/web/20201021124332/https://sites.google.com/site/rikkyoshogiclub/result/2014s",
+        "is_official": false,
+        "opponents": [],
+        "matches": [
+          {
+            "opponent": "東京農工大学",
+            "rikkyo_score": 0,
+            "opponent_score": 5,
+            "result": "負け",
+            "round": "1回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "帝京大学",
+            "rikkyo_score": 3,
+            "opponent_score": 2,
+            "result": "勝ち",
+            "round": "2回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "東京工業大学B",
+            "rikkyo_score": 2,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "3回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "東京理科大学C",
+            "rikkyo_score": 2,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "4回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "法政大学B",
+            "rikkyo_score": 4,
+            "opponent_score": 1,
+            "result": "勝ち",
+            "round": "5回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "明治大学B",
+            "rikkyo_score": 3,
+            "opponent_score": 2,
+            "result": "勝ち",
+            "round": "6回戦",
+            "walkover": null
+          }
+        ],
+        "players": [],
+        "comment": ""
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "team",
+      "name": "秋季古豪新鋭戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": "平成26年11月9日(日)・23日(日)",
+      "venue": null,
+      "source_url": "https://web.archive.org/web/20201021124332/https://sites.google.com/site/rikkyoshogiclub/result/2014f",
+      "source_type": "club_html",
+      "rikkyo_present": true,
+      "rikkyo_result": {
+        "rank": 29,
+        "wins": null,
+        "losses": null,
+        "points": null,
+        "promotion": null,
+        "note": "（全36チーム）東京工業大学の方が1名助っ人"
+      },
+      "rikkyo_players": [],
+      "bbs_detail": {
+        "source_url": "https://web.archive.org/web/20201021124332/https://sites.google.com/site/rikkyoshogiclub/result/2014f",
+        "is_official": false,
+        "opponents": [],
+        "matches": [
+          {
+            "opponent": "駒澤大学",
+            "rikkyo_score": 2,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "1回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "東京理科大学B",
+            "rikkyo_score": 2,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "2回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "横浜国立大学A",
+            "rikkyo_score": 3,
+            "opponent_score": 2,
+            "result": "勝ち",
+            "round": "3回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "青山学院大学＋横浜国立大学",
+            "rikkyo_score": 1,
+            "opponent_score": 4,
+            "result": "負け",
+            "round": "4回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "千葉大学",
+            "rikkyo_score": 0,
+            "opponent_score": 5,
+            "result": "負け",
+            "round": "5回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "北里大学",
+            "rikkyo_score": 3,
+            "opponent_score": 2,
+            "result": "勝ち",
+            "round": "6回戦",
+            "walkover": null
+          }
+        ],
+        "players": [],
+        "comment": ""
+      },
+      "confidence": "confirmed"
     }
   ]
 }

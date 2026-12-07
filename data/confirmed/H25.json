@@ -93,7 +93,7 @@
         {
           "name": "吉田 隼",
           "grade": 3,
-          "best_result": "ベスト4",
+          "best_result": "4位",
           "rank": null
         },
         {
@@ -126,7 +126,8 @@
           }
         ],
         "comment": ""
-      }
+      },
+      "national_qualification": "吉田 隼が学生名人戦に出場"
     },
     {
       "level": "regional",
@@ -884,16 +885,23 @@
     },
     {
       "level": "regional",
-      "type": "individual",
+      "type": "team",
       "name": "春季古豪新鋭戦",
       "division": null,
       "season_half": "spring",
-      "date": "2013-06-09",
+      "date": "平成25年6月9日(日)・16日(日)",
       "venue": null,
       "source_url": "https://d35s62fmhuthp2.cloudfront.net/rikkyo_shogi/rikkyoshogiclub/bbs/172.html",
       "source_type": "bbs",
       "rikkyo_present": true,
-      "rikkyo_result": null,
+      "rikkyo_result": {
+        "rank": 35,
+        "wins": null,
+        "losses": null,
+        "points": null,
+        "promotion": null,
+        "note": "（全60チーム。順位は(旧)部サイトによる）"
+      },
       "rikkyo_players": [],
       "bbs_detail": {
         "source_url": "https://d35s62fmhuthp2.cloudfront.net/rikkyo_shogi/rikkyoshogiclub/bbs/172.html",
@@ -901,11 +909,19 @@
         "opponents": [],
         "matches": [
           {
+            "opponent": "筑波大学Ｂ",
+            "rikkyo_score": 2.5,
+            "opponent_score": 2.5,
+            "result": "引分",
+            "round": "1回戦",
+            "walkover": null
+          },
+          {
             "opponent": "中央大学Ｂ",
             "rikkyo_score": 2,
             "opponent_score": 3,
             "result": "負け",
-            "round": "1回戦",
+            "round": "2回戦",
             "walkover": null
           },
           {
@@ -913,7 +929,7 @@
             "rikkyo_score": 4,
             "opponent_score": 1,
             "result": "勝ち",
-            "round": "2回戦",
+            "round": "3回戦",
             "walkover": null
           },
           {
@@ -921,7 +937,7 @@
             "rikkyo_score": 2,
             "opponent_score": 3,
             "result": "負け",
-            "round": "3回戦",
+            "round": "4回戦",
             "walkover": null
           },
           {
@@ -929,7 +945,7 @@
             "rikkyo_score": 2,
             "opponent_score": 3,
             "result": "負け",
-            "round": "4回戦",
+            "round": "5回戦",
             "walkover": null
           },
           {
@@ -937,7 +953,7 @@
             "rikkyo_score": 4,
             "opponent_score": 1,
             "result": "勝ち",
-            "round": "5回戦",
+            "round": "6回戦",
             "walkover": null
           }
         ],
@@ -990,16 +1006,23 @@
     },
     {
       "level": "regional",
-      "type": "individual",
+      "type": "team",
       "name": "秋季古豪新鋭戦",
       "division": null,
       "season_half": "autumn",
-      "date": "2013-11-17",
+      "date": "平成25年11月17日(日)・24日(日)",
       "venue": null,
       "source_url": "https://d35s62fmhuthp2.cloudfront.net/rikkyo_shogi/rikkyoshogiclub/bbs/200.html",
       "source_type": "bbs",
       "rikkyo_present": true,
-      "rikkyo_result": null,
+      "rikkyo_result": {
+        "rank": 18,
+        "wins": null,
+        "losses": null,
+        "points": null,
+        "promotion": null,
+        "note": "（全38チーム。順位は(旧)部サイトによる）"
+      },
       "rikkyo_players": [],
       "bbs_detail": {
         "source_url": "https://d35s62fmhuthp2.cloudfront.net/rikkyo_shogi/rikkyoshogiclub/bbs/200.html",

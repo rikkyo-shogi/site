@@ -422,24 +422,31 @@
     },
     {
       "level": "regional",
-      "type": "individual",
-      "name": "古新戦１日目 結果",
+      "type": "team",
+      "name": "春季古豪新鋭戦",
       "division": null,
-      "season_half": null,
-      "date": null,
+      "season_half": "spring",
+      "date": "平成27年6月7日(日)・14日(日)",
       "venue": null,
-      "source_url": "https://d35s62fmhuthp2.cloudfront.net/rikkyo_shogi/rikkyoshogiclub/bbs/307.html",
-      "source_type": "bbs",
+      "source_url": "https://web.archive.org/web/20201021124332/https://sites.google.com/site/rikkyoshogiclub/result/2015s",
+      "source_type": "club_html",
       "rikkyo_present": true,
-      "rikkyo_result": null,
+      "rikkyo_result": {
+        "rank": 50,
+        "wins": null,
+        "losses": null,
+        "points": null,
+        "promotion": null,
+        "note": "ピタリ賞の景品としてプラ駒をいただきました。"
+      },
       "rikkyo_players": [],
       "bbs_detail": {
-        "source_url": "https://d35s62fmhuthp2.cloudfront.net/rikkyo_shogi/rikkyoshogiclub/bbs/307.html",
+        "source_url": "https://web.archive.org/web/20201021124332/https://sites.google.com/site/rikkyoshogiclub/result/2015s",
         "is_official": false,
         "opponents": [],
         "matches": [
           {
-            "opponent": "早稲田Ｅ",
+            "opponent": "早稲田大学E",
             "rikkyo_score": 2,
             "opponent_score": 2,
             "result": "引分",
@@ -447,7 +454,7 @@
             "walkover": null
           },
           {
-            "opponent": "駒沢Ａ",
+            "opponent": "駒澤大学A",
             "rikkyo_score": 3,
             "opponent_score": 1,
             "result": "勝ち",
@@ -456,13 +463,116 @@
             "note": "不戦勝1"
           },
           {
-            "opponent": "日大Ａ",
+            "opponent": "日本大学A",
             "rikkyo_score": 2,
             "opponent_score": 3,
             "result": "負け",
             "round": "3回戦",
             "walkover": null,
             "note": "不戦敗1"
+          },
+          {
+            "opponent": "明治大学B",
+            "rikkyo_score": 0,
+            "opponent_score": 5,
+            "result": "負け",
+            "round": "4回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "日本大学B",
+            "rikkyo_score": 1,
+            "opponent_score": 4,
+            "result": "負け",
+            "round": "5回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "駒澤大学B",
+            "rikkyo_score": 2,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "6回戦",
+            "walkover": null
+          }
+        ],
+        "players": [],
+        "comment": ""
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "team",
+      "name": "秋季古豪新鋭戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": "平成27年11月8日(日)・15日(日)",
+      "venue": null,
+      "source_url": "https://web.archive.org/web/20201021124331/https://sites.google.com/site/rikkyoshogiclub/result/2015f",
+      "source_type": "club_html",
+      "rikkyo_present": true,
+      "rikkyo_result": {
+        "rank": null,
+        "wins": null,
+        "losses": null,
+        "points": null,
+        "promotion": null,
+        "note": ""
+      },
+      "rikkyo_players": [],
+      "bbs_detail": {
+        "source_url": "https://web.archive.org/web/20201021124331/https://sites.google.com/site/rikkyoshogiclub/result/2015f",
+        "is_official": false,
+        "opponents": [],
+        "matches": [
+          {
+            "opponent": "横浜国立大学B",
+            "rikkyo_score": 2,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "1回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "筑波大学",
+            "rikkyo_score": 1,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "2回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "中央大学E",
+            "rikkyo_score": 1,
+            "opponent_score": 4,
+            "result": "負け",
+            "round": "3回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "明治大学D",
+            "rikkyo_score": 1,
+            "opponent_score": 4,
+            "result": "負け",
+            "round": "4回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "学習院大学",
+            "rikkyo_score": 2,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "5回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "杏林大学",
+            "rikkyo_score": 3,
+            "opponent_score": 2,
+            "result": "勝ち",
+            "round": "6回戦",
+            "walkover": null
           }
         ],
         "players": [],

@@ -449,13 +449,13 @@
         {
           "name": "大平 健太",
           "grade": 2,
-          "best_result": "ベスト64",
+          "best_result": "ベスト16",
           "rank": null
         },
         {
           "name": "吉田 隼",
           "grade": 2,
-          "best_result": "ベスト16",
+          "best_result": "ベスト8",
           "rank": null
         },
         {
@@ -617,7 +617,8 @@
           }
         ],
         "comment": ""
-      }
+      },
+      "national_qualification": "吉田 隼・大平 健太が学生王将戦（十傑戦）に出場"
     },
     {
       "level": "regional",
@@ -905,6 +906,85 @@
         }
       ],
       "perfect_players_source": "部内記録（掲示板・旧部サイト）"
+    },
+    {
+      "level": "regional",
+      "type": "team",
+      "name": "秋季古豪新鋭戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": "平成24年11月11日(日)・18日(日)",
+      "venue": null,
+      "source_url": "https://web.archive.org/web/20201021124333/https://sites.google.com/site/rikkyoshogiclub/result/2012f",
+      "source_type": "club_html",
+      "rikkyo_present": true,
+      "rikkyo_result": {
+        "rank": 38,
+        "wins": null,
+        "losses": null,
+        "points": null,
+        "promotion": null,
+        "note": "（全40チーム）"
+      },
+      "rikkyo_players": [],
+      "bbs_detail": {
+        "source_url": "https://web.archive.org/web/20201021124333/https://sites.google.com/site/rikkyoshogiclub/result/2012f",
+        "is_official": false,
+        "opponents": [],
+        "matches": [
+          {
+            "opponent": "中央大学E",
+            "rikkyo_score": 0,
+            "opponent_score": 5,
+            "result": "負け",
+            "round": "1回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "中央大学B",
+            "rikkyo_score": 0,
+            "opponent_score": 5,
+            "result": "負け",
+            "round": "2回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "理大理工",
+            "rikkyo_score": 1,
+            "opponent_score": 4,
+            "result": "負け",
+            "round": "3回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "千葉大学B",
+            "rikkyo_score": 2,
+            "opponent_score": 3,
+            "result": "負け",
+            "round": "4回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "筑波大学",
+            "rikkyo_score": 0,
+            "opponent_score": 5,
+            "result": "負け",
+            "round": "5回戦",
+            "walkover": null
+          },
+          {
+            "opponent": "一橋大学B",
+            "rikkyo_score": 1,
+            "opponent_score": 4,
+            "result": "負け",
+            "round": "6回戦",
+            "walkover": null
+          }
+        ],
+        "players": [],
+        "comment": ""
+      },
+      "confidence": "confirmed"
     }
   ]
 }
