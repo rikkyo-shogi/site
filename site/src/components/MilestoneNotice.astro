@@ -1,15 +1,16 @@
 ---
 // 最新年度の節目(例: N年ぶりのA級昇級)をページ上部で告知する。
 // 節目は loadData.ts の annotateMilestones() がデータから自動判定する(手書きの文言は持たない)。
-import type { PromotionMilestone } from '../utils/loadData';
+import { seasonToYear, type PromotionMilestone } from '../utils/loadData';
 
 interface Props { milestone: PromotionMilestone }
 const { milestone } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const year = seasonToYear(milestone.season);
 ---
 
 <a class="milestone-notice" href={`${base}/result/#${milestone.season}`}>
-  <span class="mn-label">{milestone.season_label}</span>
+  <span class="mn-label">{milestone.season_label}{year && `（${year}）`} {milestone.half_label}</span>
   <span class="mn-headline">🎉 {milestone.headline}！</span>
 </a>
 

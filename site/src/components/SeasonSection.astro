@@ -1,10 +1,12 @@
 ---
-import type { SeasonData } from '../utils/loadData';
+import { seasonToYear, type SeasonData } from '../utils/loadData';
 import TeamEvent from './TeamEvent.astro';
 import IndividualEvent from './IndividualEvent.astro';
 
 interface Props { season: SeasonData }
 const { season } = Astro.props;
+// 元号だけだと直感的に分かりにくいため、年度見出しにだけ西暦を小さく併記する(カード内の日付等には付けない)
+const year = seasonToYear(season.season);
 
 const teamEvents = season.events.filter(e => e.type === 'team' && e.level === 'regional');
 const individualEvents = season.events.filter(e => e.type === 'individual' && e.level === 'regional');
@@ -13,7 +15,7 @@ const nationalEvents = season.events.filter(e => e.level === 'national');
 
 <section class="season-section" id={season.season}>
   <h2 class="season-title">
-    <a href={`#${season.season}`}>{season.season_label}</a>
+    <a href={`#${season.season}`}>{season.season_label}{year && <span class="season-year">（{year}）</span>}</a>
   </h2>
 
   {season.note && <p class="season-note">{season.note}</p>}
@@ -51,6 +53,8 @@ const nationalEvents = season.events.filter(e => e.level === 'national');
 <style>
   /* season-note はこのコンポーネントが描画するため、スタイルもここに置く
      (result/index.astro 側に書くとスコープ属性が一致せず適用されない) */
+  /* inline-block にして見出しリンクの下線を西暦部分に引き継がない */
+  .season-year { display: inline-block; margin-left: 0.2em; font-size: 0.7em; font-weight: normal; color: #999; }
   .season-note {
     background: #f5f1fa; border: 1px solid #e3d9f2; border-radius: 6px;
     padding: 0.5rem 0.8rem; margin-bottom: 1rem; font-size: 0.85rem; color: #5a4a70;

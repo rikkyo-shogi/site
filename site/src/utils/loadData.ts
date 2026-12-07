@@ -99,6 +99,8 @@ export interface PromotionMilestone {
   headline: string;
   season: string;
   season_label: string;
+  /** 節目となった半期 例: "秋季"(トップ等の告知で「令和8年度 秋季」と示すため) */
+  half_label: string;
 }
 
 export interface SeasonData {
@@ -146,7 +148,8 @@ export async function loadAllSeasons(): Promise<SeasonData[]> {
 }
 
 /** 年度キー → 西暦年度(H01=1989, R01=2019) */
-function seasonToYear(s: string): number | null {
+/** 年度コード(H08・R08 等)を西暦の年度(1996・2026 等)に変換する */
+export function seasonToYear(s: string): number | null {
   const m = s.match(/^(R|H)(\d+)$/i);
   if (!m) return null;
   return (m[1].toUpperCase() === 'R' ? 2018 : 1988) + parseInt(m[2]);
@@ -179,6 +182,7 @@ function annotateMilestones(seasons: SeasonData[]): void {
             headline: rank === 1 ? 'A級優勝' : 'A級準優勝（2位）',
             season: s.season,
             season_label: s.season_label,
+            half_label: e.season_half === 'autumn' ? '秋季' : '春季',
           };
         }
         continue;
@@ -193,6 +197,7 @@ function annotateMilestones(seasons: SeasonData[]): void {
         headline: `${returnYear - y0}年ぶりのA級昇級`,
         season: s.season,
         season_label: s.season_label,
+        half_label: e.season_half === 'autumn' ? '秋季' : '春季',
       };
     }
   }
