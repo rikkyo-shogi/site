@@ -1,12 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { loadShadanSeasons, type ShadanTeam } from '../../utils/loadData';
+import { loadShadanSeasons, seasonToYear, type ShadanTeam } from '../../utils/loadData';
 
 const seasons = await loadShadanSeasons();  // 新しい回順
 // 最新回(開催中なら途中経過)を単独表示し、それ以外を歴代成績に載せる
 const latest = seasons[0] ?? null;
 const pastSeasons = seasons.slice(1);
 const ongoing = latest?.status === 'ongoing';
+// 元号だけだと分かりにくいため西暦を併記する(大会結果ページの年度見出しと同じ方針)
+const yearLabel = (s: { season: string; season_label: string }) => {
+  const y = seasonToYear(s.season);
+  return y ? `${s.season_label}・${y}` : s.season_label;
+};
 
 // 歴代成績: 回ごとに1行、チームごとに列グループ(不参加の回は空欄)
 const TEAM_COLS = [
@@ -37,7 +42,7 @@ const historyRows = pastSeasons.map(s => ({
       <>
         <section aria-labelledby="kai-title">
           <h3 id="kai-title" class="section-title">
-            第{latest.kai}回（{latest.season_label}）
+            第{latest.kai}回（{yearLabel(latest)}）
             {ongoing && <span class="ongoing-badge">開催中</span>}
           </h3>
           {latest.note && <p class="kai-note">{latest.note}</p>}
@@ -100,7 +105,7 @@ const historyRows = pastSeasons.map(s => ({
                 {historyRows.map(({ season, cells }) => (
                   <tr>
                     <td class="col-kai">
-                      第{season.kai}回 <span class="year">（{season.season_label}）</span>
+                      第{season.kai}回 <span class="year">（{yearLabel(season)}）</span>
                     </td>
                     {cells.map(team => team ? (
                       <>
