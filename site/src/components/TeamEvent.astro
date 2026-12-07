@@ -161,7 +161,7 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
   .sched-day { font-size: 0.78rem; color: #666; line-height: 1.6; }
   .sched-label { font-weight: bold; color: #555; margin-right: 0.4rem; }
   .sched-date { margin-right: 0.4rem; }
-  .sched-venue { color: #888; }
+  .sched-venue { color: #888; display: inline-block; } /* 狭い画面で会場名が途中で折り返さず、丸ごと次の行に回るように */
 
   .kanto-table-wrap { margin-top: 0.6rem; overflow-x: auto; }
   .kanto-table { border-collapse: collapse; font-size: 0.75rem; white-space: nowrap; }
@@ -203,9 +203,9 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
     color: #541a86; font-weight: bold; font-size: 0.85em;
   }
   .milestone-banner {
-    /* カード枠のスタイル(.event-card)は result/index.astro 側にあり実際には未適用で、カード間に余白が無い。
-       負のマージンだと直前のカードの出典リンクに重なるため、上に余白を取る */
-    margin: 0.9rem 0 0.6rem; padding: 0.55rem 0.8rem; border-radius: 6px;
+    /* カード(.event-card、スタイルは result/index.astro)の内側の先頭に置く。カードの枠と余白があるので上の余白は不要
+       (以前はカードのスタイルが未適用で、直前のカードの出典リンクに重ならないよう上に余白を取っていた) */
+    margin: 0 0 0.6rem; padding: 0.55rem 0.8rem; border-radius: 6px;
     background: linear-gradient(90deg, #541a86, #8a3fc4); color: #fff;
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem;
   }
