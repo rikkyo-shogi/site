@@ -202,6 +202,7 @@ function annotateMilestones(seasons: SeasonData[]): void {
 export function latestMilestone(seasons: SeasonData[]): PromotionMilestone | null {
   const latest = seasons[0];
   if (!latest) return null;
+  // events は loadAllSeasons() で秋→春(新しい順)に並べ替え済みなので、同じ年度に節目が2つあっても新しい方が選ばれる
   return latest.events.find(e => e.milestone)?.milestone ?? null;
 }
 

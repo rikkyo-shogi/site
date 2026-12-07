@@ -383,6 +383,12 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
     let lastPointerType = 'mouse';
     let armedIndex = -1;
     canvas.addEventListener('pointerdown', (e) => { lastPointerType = e.pointerType || 'mouse'; });
+    // 1回目のタップ後にグラフ外をタップした・スクロールした場合は「次のタップで移動」状態を解除する
+    // (時間をおいて同じ季をタップしたときに、ツールチップを見せずにいきなり移動しないように)
+    const disarm = () => { armedIndex = -1; };
+    document.addEventListener('pointerdown', (e) => { if (e.target !== canvas) disarm(); });
+    window.addEventListener('scroll', disarm, { passive: true });
+    canvas.closest('.lt-scroll')?.addEventListener('scroll', disarm, { passive: true });
     const isTouch = () => lastPointerType === 'touch' || lastPointerType === 'pen';
 
     new Chart(canvas, {

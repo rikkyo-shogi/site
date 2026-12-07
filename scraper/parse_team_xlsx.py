@@ -6,7 +6,7 @@ from pathlib import Path
 import openpyxl
 
 from common import is_rikkyo, logger
-from parse_team import DIVISION_RE, PROMOTION_KEYWORDS, _normalize_division, split_points_board
+from parse_team import DIVISION_RE, NUM_TOKEN_RE, PROMOTION_KEYWORDS, _normalize_division, _num, split_points_board
 
 
 def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
@@ -51,8 +51,8 @@ def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
 
             for token in relevant:
                 t = token.strip()
-                if re.match(r"^\d+$", t):
-                    clean_nums.append(int(t))
+                if NUM_TOKEN_RE.match(t):
+                    clean_nums.append(_num(t))
                 elif re.match(r"^(\d+)(昇|降|昇級|降級|優勝|準優勝)$", t):
                     mp = re.match(r"^(\d+)(昇|降|昇級|降級|優勝|準優勝)$", t)
                     rank_raw = int(mp.group(1))
@@ -69,7 +69,8 @@ def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
                     rank = clean_nums[-1]
                     a = clean_nums[-3] if len(clean_nums) >= 3 else None
                     b = clean_nums[-2] if len(clean_nums) >= 2 else None
-                points, board_wins = split_points_board(a, b)
+                points, board_wins = split_points_board(
+                    a, b, two_columns=len(clean_nums) >= (2 if rank_raw is not None else 3))
             except (IndexError, ValueError):
                 logger.warning("Excel立教行の解析失敗: %s", cells[:8])
                 continue

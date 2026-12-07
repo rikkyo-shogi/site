@@ -61,7 +61,8 @@ def _parse_rikkyo_row(tokens: list[str]) -> dict | None:
 
     try:
         rank = int(tokens[-1])
-        points, board_wins = split_points_board(int(tokens[-3]), int(tokens[-2]))
+        # 勝数は持将棋・千日手で 25.5 のような小数になり得るため int 固定にしない
+        points, board_wins = split_points_board(_num(tokens[-3]), _num(tokens[-2]))
     except (ValueError, IndexError):
         return None
 
@@ -77,7 +78,16 @@ def _parse_rikkyo_row(tokens: list[str]) -> dict | None:
 
 
 
-def split_points_board(a, b):
+def _num(t: str) -> int | float:
+    """数値トークンを返す(整数なら int、25.5 のような小数なら float)。数値でなければ ValueError。"""
+    v = float(str(t).translate(str.maketrans("０１２３４５６７８９．", "0123456789.")).strip())
+    return int(v) if v.is_integer() else v
+
+
+NUM_TOKEN_RE = re.compile(r"^\d+(?:\.\d+)?$")
+
+
+def split_points_board(a, b, two_columns: bool = True):
     """対戦表の統計2列(並び順は資料により異なる)から (勝点, 勝数) を返す。
 
     勝点 = チームマッチの勝利数、勝数 = 個人戦局の合計勝利数。1マッチ勝つには局の過半数を
@@ -85,9 +95,13 @@ def split_points_board(a, b):
     順だが、かつて「勝数・勝点・順位」と誤認して H21〜R07 の値を取り違えたため(2026-12 修正)、
     列順に依存せず大小関係で判定する。
     """
-    # 片方しか取れない行(統計列が1つだけ)は、従来どおりその値を勝点とみなし勝数は不明とする
+    # 統計列が1つしか無い行(two_columns=False)は、従来どおりその値を勝点とみなし勝数は不明とする。
+    # 2列あるのに片方が読めなかった(「-」等)場合は、大小判定ができないので位置どおり(a=勝点, b=勝数)に返し、
+    # 読めた勝数を勝点として扱ってしまわないようにする。
     if a is None or b is None:
-        return (b if a is None else a), None
+        if not two_columns:
+            return (b if a is None else a), None
+        return a, b
     return (a, b) if a <= b else (b, a)
 
 
@@ -198,8 +212,8 @@ def parse_team_html(html_path: Path, event_name: str) -> dict | None:
                 rank_raw = None
                 clean_nums = []
                 for n in nums:
-                    if re.match(r"^\d+$", n):
-                        clean_nums.append(int(n))
+                    if NUM_TOKEN_RE.match(n):
+                        clean_nums.append(_num(n))
                     elif re.match(r"^(\d+)(昇|降|昇級|降級|優勝|準優勝)", n):
                         m_p = re.match(r"^(\d+)(昇|降|昇級|降級|優勝|準優勝)", n)
                         rank_raw = int(m_p.group(1))
@@ -218,7 +232,8 @@ def parse_team_html(html_path: Path, event_name: str) -> dict | None:
                     rank = clean_nums[-1]
                     a = clean_nums[-3] if len(clean_nums) >= 3 else None
                     b = clean_nums[-2] if len(clean_nums) >= 2 else None
-                points, board_wins = split_points_board(a, b)
+                points, board_wins = split_points_board(
+                    a, b, two_columns=len(clean_nums) >= (2 if rank_raw is not None else 3))
             except (ValueError, IndexError):
                 logger.warning("HTML立教行の解析失敗: %s", cells[:8])
                 continue
@@ -315,7 +330,8 @@ def _build_table_row_pdf(tokens: list, seeding: int, n_teams: int) -> dict | Non
             return None
         points, wins = split_points_board(
             _to_float_val(str(values[-2])) if len(values) >= 3 else None,
-            _to_float_val(str(values[-1])))
+            _to_float_val(str(values[-1])),
+            two_columns=len(values) >= 3)
         raw_scores = [_to_float_val(str(v)) for v in values[:-2]] if len(values) >= 3 else [_to_float_val(str(v)) for v in values[:-1]]
         rank = rank_embedded
     else:
@@ -347,7 +363,8 @@ def _build_table_row_html(cells: list, seeding: int, n_teams: int) -> dict | Non
     rank, promotion = _parse_promotion(str(stats[-1]))
     points, wins = split_points_board(
         _to_float_val(str(stats[-3])) if len(stats) >= 3 else None,
-        _to_float_val(str(stats[-2])) if len(stats) >= 2 else None)
+        _to_float_val(str(stats[-2])) if len(stats) >= 2 else None,
+        two_columns=len(stats) >= 3)
     full_scores: list = []
     for s in raw_scores_str:
         sv = str(s)
