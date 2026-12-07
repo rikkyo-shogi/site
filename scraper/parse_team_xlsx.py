@@ -6,7 +6,7 @@ from pathlib import Path
 import openpyxl
 
 from common import is_rikkyo, logger
-from parse_team import DIVISION_RE, NUM_TOKEN_RE, PROMOTION_KEYWORDS, _normalize_division, _num, split_points_board
+from parse_team import DIVISION_RE, NUM_TOKEN_RE, PROMOTION_KEYWORDS, _normalize_division, _num, assign_points_board, stats_order
 
 
 def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
@@ -19,6 +19,7 @@ def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
     for sheet_name in wb.sheetnames:
         ws = wb[sheet_name]
         division = None
+        header_cells: list[str] = []
 
         for row in ws.iter_rows(values_only=True):
             cells = [str(c) if c is not None else "" for c in row]
@@ -31,6 +32,7 @@ def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
 
             # ヘッダー行: division 更新
             if "勝点" in joined or "勝数" in joined:
+                header_cells = cells
                 m = DIVISION_RE.search(joined)
                 if m:
                     division = _normalize_division(m.group(1))
@@ -69,8 +71,11 @@ def parse_team_xlsx(xlsx_path: Path, event_name: str) -> dict | None:
                     rank = clean_nums[-1]
                     a = clean_nums[-3] if len(clean_nums) >= 3 else None
                     b = clean_nums[-2] if len(clean_nums) >= 2 else None
-                points, board_wins = split_points_board(
-                    a, b, two_columns=len(clean_nums) >= (2 if rank_raw is not None else 3))
+                n_stats = 2 if rank_raw is not None else 3
+                points, board_wins = assign_points_board(
+                    a, b, stats_order(header_cells),
+                    scores=clean_nums[:-n_stats], two_columns=len(clean_nums) >= n_stats,
+                    where="Excel立教行 " + " ".join(cells[:12]))
             except (IndexError, ValueError):
                 logger.warning("Excel立教行の解析失敗: %s", cells[:8])
                 continue

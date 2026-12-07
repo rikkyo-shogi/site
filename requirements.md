@@ -489,7 +489,7 @@ HTML/xlsx ファイル先頭行付近から `1日目 ○月○日 於 ○○大�
 `rikkyo_result`(団体): `{ "rank": int|null, "wins": number|null, "losses": int|null, "points": number|null, "board_wins": number|null, "promotion": "昇級"|"降級"|null, "note": string }`
 - `wins`/`losses` は**チームマッチ単位**の勝敗数（「5勝2敗」表示用。カードには `losses` が分かる場合のみ表示）。`wins` は持将棋(引分)を0.5勝として合算した古い年度の資料があるため小数を許容する。
 - `points` = **勝点**（チームマッチの勝利数）、`board_wins` = **勝数**（個人戦局の合計勝利数）。`kanto_table` の立教行の `points`/`wins` と一致させる。
-- 2026-12修正: H21〜R07 はスクレイパーが連盟の表の列順（実際は「勝点・勝数・順位」）を「勝数・勝点・順位」と誤認しており、`kanto_table.rows[]` の `wins`/`points` が全行逆、`rikkyo_result.points` に勝数が入っていた。また H01〜H15 は `rikkyo_result.wins` に勝数が入っていた。全年度を各行のスコア合計（=勝数）と照合して修正し、`board_wins` を新設。スクレイパーは列順に依存せず大小関係（勝数 ≥ 勝点）で判定する `parse_team.split_points_board()` に変更。
+- 2026-12修正: H21〜R07 はスクレイパーが連盟の表の列順（実際は「勝点・勝数・順位」）を「勝数・勝点・順位」と誤認しており、`kanto_table.rows[]` の `wins`/`points` が全行逆、`rikkyo_result.points` に勝数が入っていた。また H01〜H15 は `rikkyo_result.wins` に勝数が入っていた。全年度を各行のスコア合計（=勝数）と照合して修正し、`board_wins` を新設。スクレイパーは当初、列順に依存せず大小関係（勝数 ≥ 勝点）で判定する `split_points_board()` にしたが、不戦勝（勝点1・勝数0）などで黙って入れ替わるため、同月中に**資料の見出し行（「勝点」「勝数」の並び）で列を決める** `parse_team.stats_order()`／`assign_points_board()` に置き換えた（見出しが無ければ連盟の並び＝勝点→勝数）。あわせて各行の勝数をその行のスコア合計と照合し、合わなければ警告を出す（値は資料どおり採用）。手元の連盟ファイル54件で置き換え前後の解析結果が完全一致することを確認済み。
 
 `rikkyo_players[]`(個人): `{ "name": string, "grade": int|null, "best_result": string|null, "rank": int|null }`
 - `best_result` は表示用の自由文字列だが、可能な範囲で次の語彙に寄せる:
