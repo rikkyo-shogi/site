@@ -319,7 +319,7 @@ PDF 命名規則は不規則(`R7harukojinkekka.pdf` / `R7shinnzinnkekka.pdf` /
       "source_type": "kanto_pdf",
       "rikkyo_present": true,
       "rikkyo_result": {
-        "rank": 3, "wins": 5, "losses": 2, "points": 18,
+        "rank": 3, "wins": 5, "losses": 2, "points": 5, "board_wins": 18,
         "promotion": "昇級", "note": ""
       },
       "schedule": [
@@ -335,8 +335,8 @@ PDF 命名規則は不規則(`R7harukojinkekka.pdf` / `R7shinnzinnkekka.pdf` /
             "seeding": 1,
             "team": "立教大学",
             "scores": [null, 4, 3, ...],
-            "wins": 5,
-            "points": 18,
+            "wins": 18,
+            "points": 5,
             "rank": 3,
             "promotion": "昇級"
           },
