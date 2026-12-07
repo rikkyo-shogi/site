@@ -147,8 +147,7 @@ export async function loadAllSeasons(): Promise<SeasonData[]> {
   return seasons;
 }
 
-/** 年度キー → 西暦年度(H01=1989, R01=2019) */
-/** 年度コード(H08・R08 等)を西暦の年度(1996・2026 等)に変換する */
+/** 年度コード → 西暦年度(H01=1989, R01=2019, R08=2026) */
 export function seasonToYear(s: string): number | null {
   const m = s.match(/^(R|H)(\d+)$/i);
   if (!m) return null;
