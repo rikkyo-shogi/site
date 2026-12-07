@@ -391,6 +391,7 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
     canvas.closest('.lt-scroll')?.addEventListener('scroll', disarm, { passive: true });
     const isTouch = () => lastPointerType === 'touch' || lastPointerType === 'pen';
 
+    const hoverDatasetIndex = islands.length + (projection ? 1 : 0);
     new Chart(canvas, {
       type: 'line',
       data: {
@@ -411,7 +412,19 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
           pointBackgroundColor: SURFACE,
           pointBorderColor: 'rgba(84, 26, 134, 0.55)',
           pointBorderWidth: 2,
-        }] : [])],
+        }] : []),
+        // ホバー判定専用の不可視データセット(全スロットに値を持つ)。島のデータセットは
+        // データの無い半期(未収集の H17〜H20、中止の R02 等)が null で、Chart.js の index モードが
+        // それを飛ばして隣の半期を拾ってしまうため、この列でカーソル位置の半期をそのまま特定する。
+        {
+          label: '__hover',
+          data: chartLabels.map(() => 3), // ツールチップがグラフ中央付近に出るよう中段の値にする
+          showLine: false,
+          borderWidth: 0,
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          pointHitRadius: 0,
+        }],
       },
       plugins: [tierBands, crosshair, rankLabels],
       options: {
@@ -489,6 +502,8 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
             // データセットからのみツールチップを出す(重複表示を防ぐ)。次期リーグの
             // 終端点のみ例外的に許可する。
             filter: (item) => {
+              // ホバー専用データセットは、その半期を受け持つ実データが無いとき(未収集・欠測)だけ出す
+              if (item.datasetIndex === hoverDatasetIndex) return item.dataIndex < points.length && !points[item.dataIndex];
               if (item.dataIndex >= points.length) return true;
               const island = islands[item.datasetIndex];
               return !!island && item.dataIndex >= island.start && item.dataIndex <= island.end;

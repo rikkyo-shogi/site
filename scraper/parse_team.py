@@ -758,11 +758,3 @@ def parse_schedule_from_xlsx(xlsx_path: Path) -> list[dict]:
                     if day > 0 and day not in schedule:
                         schedule[day] = {"day": day, "date": date, "venue": venue}
     return [schedule[k] for k in sorted(schedule)]
-
-
-def extract_team_losses(result: dict, total_teams: int | None = None) -> dict:
-    """勝数と総チーム数から負数を補完する(可能な場合)。"""
-    r = result.copy()
-    if r.get("wins") is not None and total_teams is not None:
-        r["losses"] = (total_teams - 1) - r["wins"]
-    return r
