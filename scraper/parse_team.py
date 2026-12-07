@@ -85,8 +85,9 @@ def split_points_board(a, b):
     順だが、かつて「勝数・勝点・順位」と誤認して H21〜R07 の値を取り違えたため(2026-12 修正)、
     列順に依存せず大小関係で判定する。
     """
+    # 片方しか取れない行(統計列が1つだけ)は、従来どおりその値を勝点とみなし勝数は不明とする
     if a is None or b is None:
-        return a, b
+        return (b if a is None else a), None
     return (a, b) if a <= b else (b, a)
 
 
@@ -309,7 +310,7 @@ def _build_table_row_pdf(tokens: list, seeding: int, n_teams: int) -> dict | Non
             promotion = "降級"
 
     if rank_embedded is not None:
-        # ランクが末尾トークンに埋め込まれていた場合: 残りは scores + wins + points
+        # ランクが末尾トークンに埋め込まれていた場合: 残りは scores + 勝点 + 勝数
         if len(values) < 2:
             return None
         points, wins = split_points_board(
@@ -318,7 +319,7 @@ def _build_table_row_pdf(tokens: list, seeding: int, n_teams: int) -> dict | Non
         raw_scores = [_to_float_val(str(v)) for v in values[:-2]] if len(values) >= 3 else [_to_float_val(str(v)) for v in values[:-1]]
         rank = rank_embedded
     else:
-        # 通常形式: 右端3つが wins, points, rank
+        # 通常形式: 右端3つが 勝点, 勝数, 順位(連盟の表の列順。split_points_board で大小判定)
         if len(values) < 3:
             return None
         rank_raw = str(values[-1])

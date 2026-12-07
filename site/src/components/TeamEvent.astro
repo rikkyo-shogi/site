@@ -15,8 +15,9 @@ const sourceLabel = event.source_type.startsWith('kanto') ? '関東大学将棋�
   : event.source_type === 'club_html' ? '(旧)部サイト'
   : '全国連盟';
 
-// bbs_detail は掲示板以外(旧部サイトの Google Sites 等)由来のこともあるため、リンク先で出典名を切り替える
-const bbsSourceLabel = bbs && /sites\.google\.com|web\.archive\.org|rikkyo\.ac\.jp/.test(bbs.source_url) ? '(旧)部サイト' : '掲示板';
+// bbs_detail は掲示板以外(旧部サイトの Google Sites 等)由来のこともあるため、リンク先で出典名を切り替える。
+// Wayback 経由でも元URLが URL 内に含まれるので、アーカイブのホストではなく元サイトのパスで判定する
+const bbsSourceLabel = bbs && /sites\.google\.com\/site\/rikkyoshogiclub|rikkyo\.ac\.jp\/web\/z4000060/.test(bbs.source_url) ? '(旧)部サイト' : '掲示板';
 const rikkyoRow = kt?.rows.find(r => r.team.includes('立教'));
 // 団体戦の全勝者（rikkyo_players[].best_result に「団体戦全勝」を含む部員）
 const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.includes('団体戦全勝'));

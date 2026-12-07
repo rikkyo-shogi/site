@@ -227,7 +227,8 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
         ctx.fillStyle = 'rgba(84, 26, 134, 0.035)';
         for (let lvl = 1; lvl <= 5; lvl += 2) {
           const top = y.getPixelForValue(lvl + 0.5);
-          const bottom = y.getPixelForValue(Math.max(Y_MIN, lvl - 0.5));
+          // 最下段(C2)の帯だけは y 軸下限まで塗る。下限を 0.2 に下げた分を塗り残さないため
+          const bottom = y.getPixelForValue(lvl === 1 ? Y_MIN : lvl - 0.5);
           ctx.fillRect(chartArea.left, top, chartArea.right - chartArea.left, bottom - top);
         }
         ctx.restore();
