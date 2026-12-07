@@ -1,8 +1,8 @@
 [
   {
     "key": "H13|spring|B2級|pair_sum|横浜国立大学|立正大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "部内アルバム写真どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "H21|spring|C級|pair_sum|東海大学|東京薬科大学",
@@ -26,23 +26,23 @@
   },
   {
     "key": "H22|autumn|C級|pair_sum|芝浦工業大学|立教大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式HTML(22adantai.htm)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "H22|autumn|C級|pair_sum|東京電機大学|東海大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式HTML(22adantai.htm)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "H22|autumn|C級|pair_sum|東京電機大学|千葉商科大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式HTML(22adantai.htm)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "H22|autumn|C級|pair_sum|大東文化大学|東海大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式HTML(22adantai.htm)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "H30|autumn|C2級|board_sum|神奈川工科大学",
@@ -71,27 +71,27 @@
   },
   {
     "key": "R04|autumn|C1級|pair_sum|青山学院大学|神奈川工科大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式PDF(R4akidantaiB2C1C2kekka.pdf)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "R04|autumn|C1級|pair_sum|青山学院大学|大東文化大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式PDF(R4akidantaiB2C1C2kekka.pdf)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "R04|autumn|C1級|pair_sum|神奈川工科大学|大東文化大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式PDF(R4akidantaiB2C1C2kekka.pdf)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "R05|spring|C1級|pair_sum|青山学院大学|山梨大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式PDF(R5harudantaiB2C1C2kekka.pdf)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   },
   {
     "key": "R08|spring|B級2組|pair_sum|東海大学|高崎経済大学",
-    "status": "unverified",
-    "reason": "未確認。公式表どおりか読み取りミスかを要確認（review-findings.md の該当項目）"
+    "status": "verified",
+    "reason": "公式PDF(R8harudantaiBkekka.pdf)どおり。不戦敗・欠員等で盤数に満たない対戦、または公式表の記載の食い違い（確認済み）"
   }
 ]

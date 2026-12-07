@@ -83,10 +83,10 @@
       "rikkyo_present": true,
       "rikkyo_result": {
         "rank": 4,
-        "wins": 6,
+        "wins": 3,
         "losses": null,
-        "points": 6,
-        "board_wins": 35,
+        "points": 3,
+        "board_wins": 25,
         "promotion": null,
         "note": ""
       },
