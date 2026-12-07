@@ -135,6 +135,10 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
       projection: { label: string; level: number; division_label: string; reason: '昇級' | '降級' } | null;
     };
 
+    // y 軸の下限。C2(=1)の点へ降級したときは順位ラベルを点の下に描くため、0.5 ではなく
+    // 0.2 まで下げてチャート領域内(x軸の線より上)にラベルの置き場を確保する
+    const Y_MIN = 0.2;
+
     const THEME = '#541a86';
     const GOLD = '#d4a000';
     const DEMOTE = '#1565c0';
@@ -223,7 +227,7 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
         ctx.fillStyle = 'rgba(84, 26, 134, 0.035)';
         for (let lvl = 1; lvl <= 5; lvl += 2) {
           const top = y.getPixelForValue(lvl + 0.5);
-          const bottom = y.getPixelForValue(lvl - 0.5);
+          const bottom = y.getPixelForValue(Math.max(Y_MIN, lvl - 0.5));
           ctx.fillRect(chartArea.left, top, chartArea.right - chartArea.left, bottom - top);
         }
         ctx.restore();
@@ -267,9 +271,11 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
       if (curStart !== null) islands.push({ start: curStart, end: known.length - 1 });
     }
 
-    // A級在籍は快挙のため、その半期は毎回「何位だったか」を点の真上に常時表示する
-    // (ホバーしないと分からないツールチップだけでは埋もれてしまうため)。
+    // 各半期の「何位だったか」を点の上に常時表示する(ホバーしないと分からないツールチップだけでは
+    // 埋もれてしまうため。当初はA級在籍時のみだったが、全期間に拡大した)。
     // 優勝は★マーカーで表現済みなので文字は「優勝」、準優勝(2位)はバッジ+太字で特に強調する。
+    // stepped line は「水平→垂直」の順で描かれ、点の真上/真下に前の半期からの縦線が来る。
+    // 降級直後の点は縦線が上から下りてきて上側のラベルと重なるため、その点だけラベルを下に置く。
     const rankLabels = {
       id: 'rankLabels',
       afterDatasetsDraw(chart: any) {
@@ -279,18 +285,25 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
         ctx.textBaseline = 'middle';
         islands.forEach((island, dsIndex) => {
           const meta = chart.getDatasetMeta(dsIndex);
+          let prevLevel: number | null = null;
           for (let i = island.start; i <= island.end; i++) {
             const p = points[i];
-            if (!p || p.level !== 5 || p.rank == null) continue; // A級の半期のみ
+            if (!p) continue; // データの無い半期は spanGaps で直線接続されるため、直前の実績点を引き継ぐ
+            const cameFromAbove = prevLevel != null && prevLevel > p.level;
+            prevLevel = p.level;
+            if (p.rank == null) continue;
             const el = meta.data[i];
             if (!el) continue;
             const runnerUp = isRunnerUp(p);
             const text = p.champion ? '優勝' : (runnerUp ? '準優勝' : `${p.rank}位`);
-            const y = el.y - pointRadius[i] - (runnerUp ? 12 : 8);
+            const offset = pointRadius[i] + (runnerUp ? 12 : 8);
+            const y = cameFromAbove ? el.y + offset : el.y - offset;
             if (runnerUp) {
-              ctx.font = 'bold 12px sans-serif';
-              const w = ctx.measureText(text).width + 12;
-              const h = 18;
+              // 全期間にラベルを出すため、バッジ幅(=文字幅+8px)を約40px以内に抑え、
+              // スマホの1半期34pxでも隣の半期のラベルと重ならないようにする
+              ctx.font = 'bold 11px sans-serif';
+              const w = ctx.measureText(text).width + 8;
+              const h = 17;
               const x0 = el.x - w / 2, y0 = y - h / 2, r = 4;
               ctx.beginPath();
               ctx.moveTo(x0 + r, y0);
@@ -385,13 +398,13 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        // top はA級点の上に順位ラベルを描くための余白(通常は6で足りるが、ラベル分を確保する)
+        // top はA級点の上に順位ラベルを描くための余白(C2点の下側の余白は y 軸の min で確保する)
         layout: { padding: { left: 4, right: 10, top: 26, bottom: 0 } },
         interaction: { mode: 'index', intersect: false },
         animation: reduceMotion ? false : { duration: 700, easing: 'easeOutQuart' },
         scales: {
           y: {
-            min: 0.5,
+            min: Y_MIN,
             max: 5.5,
             afterBuildTicks: (axis: any) => {
               axis.ticks = Object.keys(axisLabels).map(v => ({ value: Number(v) }));
@@ -407,7 +420,7 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
           // 横スクロールで右端(直近)を見ているときも級名がすぐ分かるよう、右側にも同じ軸ラベルを出す
           y2: {
             position: 'right',
-            min: 0.5,
+            min: Y_MIN,
             max: 5.5,
             afterBuildTicks: (axis: any) => {
               axis.ticks = Object.keys(axisLabels).map(v => ({ value: Number(v) }));

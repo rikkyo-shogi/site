@@ -22,7 +22,15 @@
         "note": ""
       },
       "confidence": "confirmed",
-      "schedule": null
+      "schedule": null,
+      "rikkyo_players": [
+        {
+          "name": "福元一男",
+          "grade": 5,
+          "best_result": "団体戦全勝",
+          "rank": null
+        }
+      ]
     },
     {
       "level": "regional",
@@ -44,7 +52,15 @@
         "note": ""
       },
       "confidence": "confirmed",
-      "schedule": null
+      "schedule": null,
+      "rikkyo_players": [
+        {
+          "name": "小木曽正訓",
+          "grade": 4,
+          "best_result": "団体戦全勝",
+          "rank": null
+        }
+      ]
     }
   ]
 }

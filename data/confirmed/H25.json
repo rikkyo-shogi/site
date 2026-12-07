@@ -385,20 +385,35 @@
       "schedule": [
         {
           "day": 1,
-          "date": "2013/4/21",
+          "date": "平成25年4月21日",
           "venue": "東京農業大学（世田谷キャンパス）"
         },
         {
           "day": 2,
-          "date": "2013/5/5",
+          "date": "平成25年5月5日",
           "venue": "明治大学(駿河台キャンパス・アカデミーコモン)"
         },
         {
           "day": 3,
-          "date": "2013/5/12",
+          "date": "平成25年5月12日",
           "venue": "東京理科大学(神楽坂校舎)"
         }
-      ]
+      ],
+      "rikkyo_players": [
+        {
+          "name": "大平健太",
+          "grade": 3,
+          "best_result": "団体戦全勝",
+          "rank": null
+        },
+        {
+          "name": "吉田隼",
+          "grade": 3,
+          "best_result": "団体戦全勝",
+          "rank": null
+        }
+      ],
+      "perfect_players_source": "部内記録（掲示板・旧部サイト）"
     },
     {
       "level": "regional",
@@ -843,20 +858,29 @@
       "schedule": [
         {
           "day": 1,
-          "date": "2013/10/13",
+          "date": "平成25年10月13日",
           "venue": "日本大学・商学部"
         },
         {
           "day": 2,
-          "date": "2013/10/20",
+          "date": "平成25年10月20日",
           "venue": "東京理科大学・神楽坂キャンパス"
         },
         {
           "day": 3,
-          "date": "2013/10/27",
+          "date": "平成25年10月27日",
           "venue": "東京農業大学・世田谷キャンパス"
         }
-      ]
+      ],
+      "rikkyo_players": [
+        {
+          "name": "吉田隼",
+          "grade": 3,
+          "best_result": "団体戦全勝",
+          "rank": null
+        }
+      ],
+      "perfect_players_source": "部内記録（掲示板・旧部サイト）"
     },
     {
       "level": "regional",

@@ -22,6 +22,10 @@
         "note": ""
       },
       "confidence": "confirmed",
+      "rikkyo_players": [
+        {"name": "児玉友春", "grade": 4, "best_result": "団体戦全勝", "rank": null},
+        {"name": "小木曽正訓", "grade": 3, "best_result": "団体戦全勝", "rank": null}
+      ],
       "schedule": [
         { "day": 1, "date": "平成15年5月3日", "venue": "東京理科大学" },
         { "day": 2, "date": "平成15年5月4日", "venue": "東京理科大学" },

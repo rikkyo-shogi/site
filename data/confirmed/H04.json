@@ -38,6 +38,20 @@
           "date": "平成4年5月17日",
           "venue": "駒澤大学"
         }
+      ],
+      "rikkyo_players": [
+        {
+          "name": "近藤英明",
+          "grade": 3,
+          "best_result": "個人戦ベスト64",
+          "rank": null
+        },
+        {
+          "name": "鈴木洋寿",
+          "grade": 3,
+          "best_result": "団体戦全勝",
+          "rank": null
+        }
       ]
     },
     {

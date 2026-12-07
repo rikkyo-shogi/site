@@ -401,7 +401,15 @@
             "promotion": "降級"
           }
         ]
-      }
+      },
+      "rikkyo_players": [
+        {
+          "name": "福田 旭",
+          "grade": 2,
+          "best_result": "団体戦全勝",
+          "rank": null
+        }
+      ]
     }
   ]
 }

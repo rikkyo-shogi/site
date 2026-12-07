@@ -76,6 +76,20 @@
           "date": "平成7年11月5日",
           "venue": "東京理科大学"
         }
+      ],
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 1,
+          "best_result": "団体戦全勝",
+          "rank": null
+        },
+        {
+          "name": "酒寄陽平",
+          "grade": 2,
+          "best_result": "個人戦ベスト64",
+          "rank": null
+        }
       ]
     }
   ]

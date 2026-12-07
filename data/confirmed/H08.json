@@ -38,6 +38,14 @@
           "date": "平成8年5月19日",
           "venue": "東京理科大学"
         }
+      ],
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 2,
+          "best_result": "個人戦ベスト16、学生名人戦出場(2回戦)、団体戦全勝",
+          "rank": null
+        }
       ]
     },
     {
@@ -75,6 +83,20 @@
           "day": 3,
           "date": "平成8年10月27日",
           "venue": "東京理科大学"
+        }
+      ],
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 2,
+          "best_result": "個人戦ベスト16、団体戦全勝",
+          "rank": null
+        },
+        {
+          "name": "小田圭一郎",
+          "grade": 1,
+          "best_result": "団体戦全勝",
+          "rank": null
         }
       ]
     }

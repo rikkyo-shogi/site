@@ -61,6 +61,7 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
     <div class="perfect-players">
       <span class="perfect-label">全勝</span>
       {perfectPlayers.map(p => <span class="perfect-player">{p.name}{p.grade != null ? `（${p.grade}年）` : ''}</span>)}
+      {event.perfect_players_source && <span class="perfect-source">※全勝者の出典: {event.perfect_players_source}</span>}
     </div>
   )}
 
@@ -197,6 +198,7 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
   .milestone-headline { font-weight: bold; font-size: 1.05rem; }
   .perfect-players { margin-top: 0.4rem; font-size: 0.8rem; color: #555; }
   .perfect-label { font-weight: bold; color: #2a7a2a; margin-right: 0.4rem; }
+  .perfect-source { font-size: 0.72rem; color: #888; margin-left: 0.2rem; display: inline-block; }
   .perfect-player { background: #f5f5f5; padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.3rem; display: inline-block; }
   .bbs-players { margin-top: 0.4rem; font-size: 0.8rem; color: #555; }
   .bbs-player { background: #f5f5f5; padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.3rem; display: inline-block; }

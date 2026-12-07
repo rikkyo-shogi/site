@@ -76,6 +76,14 @@
           "date": "平成9年11月3日",
           "venue": "東京理科大学"
         }
+      ],
+      "rikkyo_players": [
+        {
+          "name": "芹田修",
+          "grade": 3,
+          "best_result": "個人戦ベスト16、団体戦全勝",
+          "rank": null
+        }
       ]
     }
   ]

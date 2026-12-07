@@ -73,6 +73,10 @@
           "type": "array",
           "items": { "$ref": "#/definitions/RikkyoPlayer" }
         },
+        "perfect_players_source": {
+          "type": ["string", "null"],
+          "description": "団体戦全勝者の出典がイベントの source_type と異なる場合の出典表記(例: 部内記録(掲示板・旧部サイト))"
+        },
         "national_qualification": {
           "type": ["string", "null"]
         },

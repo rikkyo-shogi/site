@@ -80,6 +80,8 @@ export interface Event {
   rikkyo_present: boolean;
   rikkyo_result: RikkyoResult | null;
   rikkyo_players: RikkyoPlayer[];
+  /** 団体戦全勝者の出典がイベントの source_type と異なる場合の出典表記 */
+  perfect_players_source?: string | null;
   national_qualification: string | null;
   bbs_detail: BbsDetail | null;
   kanto_table: KantoTable | null;
@@ -149,6 +151,7 @@ function seasonToYear(s: string): number | null {
 
 /**
  * A級への昇級(B1級で「昇級」)に、前回A級に在籍していた半期から何年ぶりのA級昇級かを付与する。
+ * あわせて、A級で優勝(1位)・準優勝(2位)した半期にも節目(「A級準優勝（2位）」等)を付与する。
  * 年数 = 復帰する半期(昇級の次の半期)の年度 − 最後にA級に在籍した半期の年度。
  * 例: 最後のA級在籍 H15秋(2003) → R08秋にB1で昇級 → R09春(2027)にA級 = 24年ぶり。
  * 前回のA級在籍が収録データに無い場合は付与しない。ただし未収録年度(H17〜H20 等)を跨ぐ場合は
@@ -164,7 +167,19 @@ function annotateMilestones(seasons: SeasonData[]): void {
       .sort((a, b) => halfOrder(a.season_half) - halfOrder(b.season_half));
     for (const e of events) {
       const level = DIVISION_TABLE[e.division!]?.level;
-      if (level === 5) { lastA = { season: s, half: e.season_half! }; continue; }
+      if (level === 5) {
+        lastA = { season: s, half: e.season_half! };
+        // A級での優勝・準優勝(2位)はA級昇級と同格以上の快挙なので、同じ節目バナーで強調する
+        const rank = e.rikkyo_result?.rank;
+        if (rank === 1 || rank === 2) {
+          e.milestone = {
+            headline: rank === 1 ? 'A級優勝' : 'A級準優勝（2位）',
+            season: s.season,
+            season_label: s.season_label,
+          };
+        }
+        continue;
+      }
       if (level !== 4 || e.rikkyo_result?.promotion !== '昇級' || !lastA) continue;
       const y0 = seasonToYear(lastA.season.season);
       const y = seasonToYear(s.season);

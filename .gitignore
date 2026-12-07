@@ -3,6 +3,7 @@
 cache/
 data/auto/
 data/picture/
+data/archive/
 node_modules/
 site/dist/
 site/.astro/
