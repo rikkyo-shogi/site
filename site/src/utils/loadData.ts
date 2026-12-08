@@ -85,8 +85,6 @@ export interface Event {
   rikkyo_present: boolean;
   rikkyo_result: RikkyoResult | null;
   rikkyo_players: RikkyoPlayer[];
-  /** 団体戦全勝者の出典がイベントの source_type と異なる場合の出典表記 */
-  perfect_players_source?: string | null;
   national_qualification: string | null;
   bbs_detail: BbsDetail | null;
   kanto_table: KantoTable | null;

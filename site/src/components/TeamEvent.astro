@@ -18,6 +18,9 @@ const sourceLabel = event.source_type.startsWith('kanto') ? '関東大学将棋�
 // bbs_detail は掲示板以外(旧部サイトの Google Sites 等)由来のこともあるため、リンク先で出典名を切り替える。
 // Wayback 経由でも元URLが URL 内に含まれるので、アーカイブのホストではなく元サイトのパスで判定する
 const bbsSourceLabel = bbs && /sites\.google\.com\/site\/rikkyoshogiclub|rikkyo\.ac\.jp\/web\/z4000060/.test(bbs.source_url) ? '(旧)部サイト' : '掲示板';
+// bbs_detail の対戦表は kanto_table が無いときだけ出すため、出さないときは出典リンクだけ並べる
+const showBbsMatches = !!bbs && bbs.matches.length > 0 && !kt;
+const showBbsLinkOnly = !!bbs && !showBbsMatches && !!bbs.source_url && bbs.source_url !== event.source_url;
 const rikkyoRow = kt?.rows.find(r => r.team.includes('立教'));
 // 団体戦の全勝者（rikkyo_players[].best_result に「団体戦全勝」を含む部員）
 const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.includes('団体戦全勝'));
@@ -67,7 +70,6 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
     <div class="perfect-players">
       <span class="perfect-label">全勝</span>
       {perfectPlayers.map(p => <span class="perfect-player">{p.name}{p.grade != null ? `（${p.grade}年）` : ''}</span>)}
-      {event.perfect_players_source && <span class="perfect-source">※全勝者の出典: {event.perfect_players_source}</span>}
     </div>
   )}
 
@@ -110,7 +112,7 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
     </div>
   )}
 
-  {bbs && bbs.matches.length > 0 && !kt && (
+  {showBbsMatches && bbs && (
     <div class="match-table-wrap">
       <table class="match-table">
         <thead>
@@ -153,6 +155,8 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
     {event.source_url === '#'
       ? <span class="source-plain">[出典: {sourceLabel}]</span>
       : <a href={event.source_url} target="_blank" rel="noopener">[{sourceLabel} 出典]</a>}
+    {/* 掲示板等の詳細(bbs_detail)を対戦表の都合で表示しないカードでも、その出典(全勝者の出典等)へのリンクは並べる */}
+    {showBbsLinkOnly && <> <a href={bbs!.source_url} target="_blank" rel="noopener">[{bbsSourceLabel} 出典]</a></>}
   </div>
 </div>
 
@@ -212,7 +216,6 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
   .milestone-headline { font-weight: bold; font-size: 1.05rem; }
   .perfect-players { margin-top: 0.4rem; font-size: 0.8rem; color: #555; }
   .perfect-label { font-weight: bold; color: #2a7a2a; margin-right: 0.4rem; }
-  .perfect-source { font-size: 0.72rem; color: #888; margin-left: 0.2rem; display: inline-block; }
   .perfect-player { background: #f5f5f5; padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.3rem; display: inline-block; }
   .bbs-players { margin-top: 0.4rem; font-size: 0.8rem; color: #555; }
   .bbs-player { background: #f5f5f5; padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.3rem; display: inline-block; }
