@@ -73,6 +73,15 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
     </div>
   )}
 
+  {/* 部が書いた大会記事。出典とは別扱いで、結果のすぐ下に目立つリンクとして置く */}
+  {event.article_url && (
+    <a class="article-link" href={event.article_url} target="_blank" rel="noopener">
+      <span class="article-site">note</span>
+      <span class="article-text">部のnoteで大会レポートを読む</span>
+      <span class="article-arrow" aria-hidden="true">→</span>
+    </a>
+  )}
+
   {kt && kt.rows.length > 0 && (
     <div class="kanto-table-wrap">
       <table class="kanto-table">
@@ -157,7 +166,6 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
       : <a href={event.source_url} target="_blank" rel="noopener">[{sourceLabel} 出典]</a>}
     {/* 掲示板等の詳細(bbs_detail)を対戦表の都合で表示しないカードでも、その出典(全勝者の出典等)へのリンクは並べる */}
     {showBbsLinkOnly && <> <a href={bbs!.source_url} target="_blank" rel="noopener">[{bbsSourceLabel} 出典]</a></>}
-    {event.article_url && <> <a href={event.article_url} target="_blank" rel="noopener">[部のnote 記事]</a></>}
   </div>
 </div>
 
@@ -215,6 +223,18 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem;
   }
   .milestone-headline { font-weight: bold; font-size: 1.05rem; }
+  .article-link {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.55rem;
+    padding: 0.35rem 0.85rem 0.35rem 0.4rem; border: 1px solid #541a86; border-radius: 999px;
+    color: #541a86; background: #fff; font-size: 0.85rem; font-weight: bold; text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .article-link:hover { background: #541a86; color: #fff; }
+  .article-site {
+    background: #541a86; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem;
+    font-size: 0.72rem; letter-spacing: 0.02em;
+  }
+  .article-link:hover .article-site { background: #fff; color: #541a86; }
   .perfect-players { margin-top: 0.4rem; font-size: 0.8rem; color: #555; }
   .perfect-label { font-weight: bold; color: #2a7a2a; margin-right: 0.4rem; }
   .perfect-player { background: #f5f5f5; padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.3rem; display: inline-block; }

@@ -463,7 +463,7 @@ HTML/xlsx ファイル先頭行付近から `1日目 ○月○日 於 ○○大�
 | `events[].rikkyo_players` | array | 個人 | 下記参照。団体イベントでは省略可 |
 | `events[].national_qualification` | string\|null | – | 全国出場の経緯(自動判定困難。手入力で可) |
 | `events[].bbs_detail` | object\|null | – | 掲示板由来の補足。下記参照 |
-| `events[].article_url` | string\|null | – | 省略可。その大会について部が書いた記事（部の note `https://note.com/rikkyoshogi` 等）のURL。出典とは別に、カードの出典リンク欄に「[部のnote 記事]」として並べる |
+| `events[].article_url` | string\|null | – | 省略可。その大会について部が書いた記事（部の note `https://note.com/rikkyoshogi` 等）のURL。出典とは別に、出典とは別扱いで、団体戦カードの結果（全勝者）のすぐ下・対戦表の上に「note 部のnoteで大会レポートを読む →」のボタン風リンクとして目立たせて表示する（2026-12 ユーザー指示） |
 | `events[].kanto_table` | object\|null | – | 全チーム対戦表（`update_kanto_tables.py` が自動追加）|
 | `events[].schedule` | array\|null | – | 複数日程（`ScheduleDay[]`）。HTML/xlsx から自動抽出 |
 | `events[].confidence` | enum | ✓ | `confirmed`(人手確認済み)\| `auto`(自動抽出のみ・未確認) |
