@@ -110,6 +110,8 @@ export interface SeasonData {
   season_label: string;
   note?: string | null;
   events: Event[];
+  /** 実行時付与(JSONには持たない): 団体戦が開催されたが立教が出場しなかった半期(rikkyo_present:false の団体戦) */
+  team_absent_halves?: ('spring' | 'autumn')[];
 }
 
 const CONFIRMED_DIR = join(process.cwd(), '..', 'data', 'confirmed');
@@ -134,6 +136,10 @@ export async function loadAllSeasons(): Promise<SeasonData[]> {
   for (const file of files.filter(f => f.endsWith('.json'))) {
     const content = await readFile(join(CONFIRMED_DIR, file), 'utf-8');
     const data = JSON.parse(content) as SeasonData;
+    // 立教が不出場だった団体戦の半期は、表示からは除くがグラフの「不出場」表示に使う
+    data.team_absent_halves = data.events
+      .filter(e => e.type === 'team' && e.rikkyo_present === false && e.season_half != null)
+      .map(e => e.season_half as 'spring' | 'autumn');
     // rikkyo_present=true のイベントのみ表示
     data.events = data.events.filter(e => e.rikkyo_present !== false);
     // 秋季→春季の順(新しいほど上)
@@ -267,6 +273,11 @@ export interface LeagueTrendSlot {
   label: string;
   point: LeagueTrendPoint | null;
   known: boolean;
+  /**
+   * point===null の理由。'absent'=大会はあったが立教は不出場(rikkyo_present:false の団体戦あり)、
+   * 'not_held'=団体戦の記録が無く年度の注記(season.note)がある(新型コロナによる中止等)、null=不明・未収集
+   */
+  missing_reason: 'absent' | 'not_held' | null;
 }
 
 const halfLabel = (h: 'spring' | 'autumn') => (h === 'spring' ? '春' : '秋');
@@ -325,10 +336,21 @@ export async function loadLeagueTrend(seasons?: SeasonData[]): Promise<LeagueTre
     }
   }
 
+  const bySeason = new Map(ordered.map(s => [s.season, s]));
+  const missingReason = (season: string, half: 'spring' | 'autumn'): LeagueTrendSlot['missing_reason'] => {
+    const s = bySeason.get(season);
+    if (!s || points.has(`${season}:${half}`)) return null;
+    if (s.team_absent_halves?.includes(half)) return 'absent';
+    const hasTeamEvent = s.events.some(e => e.type === 'team' && e.season_half === half);
+    return !hasTeamEvent && s.note ? 'not_held' : null;
+  };
   const allSlots: Omit<LeagueTrendSlot, 'point'>[] = [];
   for (const s of seasonsWithGaps) {
     for (const half of ['spring', 'autumn'] as const) {
-      allSlots.push({ season: s.season, season_half: half, label: `${s.season}${halfLabel(half)}`, known: s.known });
+      allSlots.push({
+        season: s.season, season_half: half, label: `${s.season}${halfLabel(half)}`, known: s.known,
+        missing_reason: missingReason(s.season, half),
+      });
     }
   }
 

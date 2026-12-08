@@ -400,6 +400,20 @@
         }
       ],
       "confidence": "confirmed"
+    },
+    {
+      "level": "regional",
+      "type": "team",
+      "name": "秋季団体戦",
+      "division": null,
+      "season_half": "autumn",
+      "date": null,
+      "venue": null,
+      "source_url": "http://kantoshogi.web.fc2.com/kekka/H21/21adantai.htm",
+      "source_type": "kanto_html",
+      "rikkyo_present": false,
+      "rikkyo_result": null,
+      "confidence": "confirmed"
     }
   ]
 }

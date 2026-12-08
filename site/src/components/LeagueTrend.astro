@@ -39,6 +39,7 @@ const chartPayload = {
   }),
   // 年度ファイル自体が存在するか(false=未収集期間。前後と線を繋がない)
   known: slots.map(s => s.known),
+  missing: slots.map(s => s.missing_reason),
   axisLabels: LEAGUE_AXIS_LABELS,
   projection,
 };
@@ -124,13 +125,14 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
   const el = document.getElementById('league-trend-data');
   const canvas = document.getElementById('league-trend-canvas') as HTMLCanvasElement | null;
   if (el && canvas) {
-    const { labels, points, known, axisLabels, projection } = JSON.parse(el.textContent || '{}') as {
+    const { labels, points, known, missing, axisLabels, projection } = JSON.parse(el.textContent || '{}') as {
       labels: string[];
       points: (null | {
         level: number; division: string; division_label: string;
         rank: number | null; promotion: '昇級' | '降級' | null; champion: boolean;
       })[];
       known: boolean[];
+      missing: ('absent' | 'not_held' | null)[];
       axisLabels: Record<string, string>;
       projection: { label: string; level: number; division_label: string; reason: '昇級' | '降級' } | null;
     };
@@ -502,8 +504,12 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
             // データセットからのみツールチップを出す(重複表示を防ぐ)。次期リーグの
             // 終端点のみ例外的に許可する。
             filter: (item) => {
-              // ホバー専用データセットは、その半期を受け持つ実データが無いとき(未収集・欠測)だけ出す
-              if (item.datasetIndex === hoverDatasetIndex) return item.dataIndex < points.length && !points[item.dataIndex];
+              // ホバー専用データセットは、その半期を受け持つ実データが無いとき(未収集・不出場・開催なし)だけ出す。
+              // 年度ファイルはあるが理由の分からない半期は、推測で書かないようツールチップ自体を出さない
+              if (item.datasetIndex === hoverDatasetIndex) {
+                const i = item.dataIndex;
+                return i < points.length && !points[i] && (!known[i] || missing[i] != null);
+              }
               if (item.dataIndex >= points.length) return true;
               const island = islands[item.datasetIndex];
               return !!island && item.dataIndex >= island.start && item.dataIndex <= island.end;
@@ -515,7 +521,10 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
                   return `${projection.division_label}級(${projection.reason}による)`;
                 }
                 const p = points[item.dataIndex];
-                if (!p) return known[item.dataIndex] ? '欠測' : '情報収集中';
+                if (!p) {
+                  if (!known[item.dataIndex]) return '情報収集中';
+                  return missing[item.dataIndex] === 'absent' ? '不出場' : '開催なし';
+                }
                 const parts = [`${p.division}(${p.division_label}) ${p.rank}位`];
                 if (p.champion) parts.push('★優勝');
                 else if (isRunnerUp(p)) parts.push('◆準優勝');
