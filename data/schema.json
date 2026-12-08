@@ -17,6 +17,12 @@
       "type": ["string", "null"],
       "description": "年度全体、または一部の大会が開催されなかった事情等の注記(例: 新型コロナウイルス感染拡大による中止)"
     },
+    "team_not_held_halves": {
+      "type": "array",
+      "items": { "enum": ["spring", "autumn"] },
+      "uniqueItems": true,
+      "description": "団体戦が開催されなかった半期(新型コロナによる中止等)。昇降級グラフで「開催なし」と表示する根拠。理由の文章は note に書く"
+    },
     "events": {
       "type": "array",
       "items": { "$ref": "#/definitions/Event" }
@@ -54,7 +60,9 @@
         },
         "source_url": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "pattern": "^(https?://|#$)",
+          "description": "http(s) のURL。公開URLが無い部内記録のみ \"#\"(javascript: 等がリンクとして出力されないよう、形式をここで縛る)"
         },
         "source_type": {
           "type": "string",
@@ -78,7 +86,7 @@
         },
         "article_url": {
           "type": ["string", "null"],
-          "format": "uri",
+          "format": "uri", "pattern": "^https?://",
           "description": "その大会について部が書いた記事(部の note 等)のURL。出典とは別に、カードにリンクとして表示する"
         },
         "bbs_detail": {
@@ -144,7 +152,7 @@
       "required": ["source_url", "is_official"],
       "additionalProperties": false,
       "properties": {
-        "source_url": { "type": "string", "format": "uri" },
+        "source_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
         "is_official": { "type": "boolean" },
         "opponents": {
           "type": "array",

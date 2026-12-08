@@ -25,7 +25,7 @@
           "division": { "type": ["string", "null"], "description": "所属リーグ(例: 4部白)。一覧PDF/HTMLはリーグ列から、部別PDFはファイル名の l{部}{r|w} から復元する。判別できない場合は null" },
           "rating": { "type": "integer", "description": "新持点(公式レーティング)" },
           "games": { "type": "integer", "description": "通算対局数" },
-          "source_url": { "type": "string", "format": "uri" }
+          "source_url": { "type": "string", "format": "uri", "pattern": "^https?://" }
         }
       }
     }

@@ -109,6 +109,8 @@ export interface SeasonData {
   season: string;
   season_label: string;
   note?: string | null;
+  /** 団体戦が開催されなかった半期(新型コロナによる中止等)。グラフの「開催なし」表示に使う */
+  team_not_held_halves?: ('spring' | 'autumn')[];
   events: Event[];
   /** 実行時付与(JSONには持たない): 団体戦が開催されたが立教が出場しなかった半期(rikkyo_present:false の団体戦) */
   team_absent_halves?: ('spring' | 'autumn')[];
@@ -275,7 +277,7 @@ export interface LeagueTrendSlot {
   known: boolean;
   /**
    * point===null の理由。'absent'=大会はあったが立教は不出場(rikkyo_present:false の団体戦あり)、
-   * 'not_held'=団体戦の記録が無く年度の注記(season.note)がある(新型コロナによる中止等)、null=不明・未収集
+   * 'not_held'=season.team_not_held_halves にその半期がある(新型コロナによる中止等)、null=不明・未収集
    */
   missing_reason: 'absent' | 'not_held' | null;
 }
@@ -341,8 +343,7 @@ export async function loadLeagueTrend(seasons?: SeasonData[]): Promise<LeagueTre
     const s = bySeason.get(season);
     if (!s || points.has(`${season}:${half}`)) return null;
     if (s.team_absent_halves?.includes(half)) return 'absent';
-    const hasTeamEvent = s.events.some(e => e.type === 'team' && e.season_half === half);
-    return !hasTeamEvent && s.note ? 'not_held' : null;
+    return s.team_not_held_halves?.includes(half) ? 'not_held' : null;
   };
   const allSlots: Omit<LeagueTrendSlot, 'point'>[] = [];
   for (const s of seasonsWithGaps) {

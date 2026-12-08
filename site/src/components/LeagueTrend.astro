@@ -84,7 +84,8 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
         ))}
       </p>
 
-      <script type="application/json" id="league-trend-data" set:html={JSON.stringify(chartPayload)} />
+      {/* データに "</script>" が入っても script 要素を抜け出せないよう、< を \u003c にしてから埋め込む */}
+      <script type="application/json" id="league-trend-data" set:html={JSON.stringify(chartPayload).replace(/</g, '\\u003c')} />
 
       {/* JavaScript無効環境向けフォールバック。他コンテンツを壊さない簡易テーブル */}
       <noscript>

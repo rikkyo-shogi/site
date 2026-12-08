@@ -21,14 +21,14 @@
 | **確定データ** | `data/confirmed/` に H01〜H16・H21〜R08 の 34 年度分を格納。H01〜H13 は部内アルバム写真（`data/picture/`）から、H14〜H16 は部の旧公式サイト（`club_html`、後述）から起こした（いずれも団体戦の順位・勝点・勝数中心。対戦表は §5 参照） |
 | **団体戦テーブル** | `kanto_table` フィールドを 28 イベント（H21〜R08 の一部）に埋め込み済み（PDF/HTML/XLSX 全形式対応）。H01〜H16 分は対戦マス目の写真読み取り精度が実用に耐えず、当面見送り(下記「未完了」参照) |
 | **複数日程** | `schedule` フィールド（`ScheduleDay[]`）を 12 イベントに埋め込み済み |
-| **SSGサイト** | Astro によるサイト生成。全 34 年度分が表示される |
+| **SSGサイト** | Astro によるサイト生成。全 34 年度分が表示される。2026-12 に脆弱性対応（GHSA-mh32-jxcr-mh9f 等、`npm audit`）で astro を 7.4.14 に更新。依存の更新は `npm audit fix` で行い、意図した更新であることをここに記録する |
 | **サイト表示** | 罫線・立教行黄色ハイライト・昇降級バッジ（順位列右）・複数日程表示 すべて実装済み |
 | **バリデーション** | `data/schema.json` + CI (`validate.yml`) でスキーマ検証 |
-| **GitHub Actions** | `deploy.yml`（push → GitHub Pages, Node.js 22）・`validate.yml`・`scrape.yml` 実働中 |
+| **GitHub Actions** | `deploy.yml`（push → GitHub Pages, Node.js 22）・`validate.yml`・`scrape.yml` 実働中（`scrape.yml` は収集結果をコミットしない動作確認用。`data/auto/` は gitignore 済みのため、2026-12 にコミット手順を削除し権限を `contents: read` に限定） |
 | **掲示板データ** | 13 イベントに `bbs_detail`（対戦相手別スコア）が付与済み |
 | **公開** | **https://rikkyo-shogi.github.io/site/** で公開済み（Organization: rikkyo-shogi / repo: site）|
 | **SEO（フェーズ1・2）** | robots.txt・sitemap自動生成・BaseLayout（description/canonical/OGP/Twitter Card/GSC確認タグ）・JSON-LD・OGP画像。詳細は §11 |
-| **昇降級推移グラフ（ROADMAP §2-3）** | `loadData.ts` の `loadLeagueTrend()` で `data/confirmed` を集計。`LeagueTrend.astro`（Chart.js の stepped line）を大会結果ページ冒頭に配置。縦軸=リーグ名（C2〜A）、横軸=シーズン（H01春〜R08秋、間にH17〜H20の未収集期間あり）。優勝★(金)・準優勝◆(赤)・降級▼(青)をマーカーで強調（各級とも1位=優勝・2位=準優勝が昇級と同義のため「昇級」の独立マーカーは置かない。全データで昇級=1位or2位を検証済み）。各半期の順位を点の上に常時表示（2026-12に当初のA級在籍時のみから全期間へ拡大。優勝は金字「優勝」、準優勝は赤バッジで特に強調。stepped line の縦線と重ならないよう、降級直後の点のみラベルを点の下に置く）。年度ファイルはあるがデータの無い半期（R02・R03秋・H21秋 等）は`known:true`として扱い`spanGaps:true`で直線接続。そうした半期のツールチップには理由を出す。公式結果に立教が載っていない（`rikkyo_present: false` の団体戦として記録。H21秋・H22春は公式HTMLで全級に不在を確認）なら「不出場」、団体戦の記録が無く年度の注記（`season.note`。R02・R03秋の新型コロナによる中止）があれば「開催なし」。理由が分からない半期は推測で書かず、ツールチップ自体を出さない（2026-12、以前は一律に「欠測」と表示していた）。年度ファイル自体が無い未収集期間（H17〜H20）は`known:false`としてデータセットを分割し、線を繋がず空白区間として表示（ツールチップは「情報収集中」。データの無い半期にカーソルを置いたとき Chart.js が隣の半期を拾わないよう、全スロットに値を持つホバー判定専用の不可視データセットを置く。2026-12修正前は隣の H16秋／H21春 を表示し、クリックでもそこへ移動していた）。横スクロールはPC/スマホ問わず常時有効（1スロット34〜38px、初期表示は直近＝右端）で、10年分程度はスクロールなしで見える設計。直近結果が昇級/降級の場合は次半期の所属リーグを点線＋中抜きマーカーで表示。各半期の列をクリックするとその年度の結果セクション（`SeasonSection` の `id`=年度コード）へスムーズスクロール（タッチ操作では1回目のタップでツールチップ、同じ列の2回目のタップで移動。ツールチップ下部に操作ヒントを表示。次期リーグ・未収集期間は対象外）。JS無効時は簡易テーブルにフォールバック |
+| **昇降級推移グラフ（ROADMAP §2-3）** | `loadData.ts` の `loadLeagueTrend()` で `data/confirmed` を集計。`LeagueTrend.astro`（Chart.js の stepped line）を大会結果ページ冒頭に配置。縦軸=リーグ名（C2〜A）、横軸=シーズン（H01春〜R08秋、間にH17〜H20の未収集期間あり）。優勝★(金)・準優勝◆(赤)・降級▼(青)をマーカーで強調（各級とも1位=優勝・2位=準優勝が昇級と同義のため「昇級」の独立マーカーは置かない。全データで昇級=1位or2位を検証済み）。各半期の順位を点の上に常時表示（2026-12に当初のA級在籍時のみから全期間へ拡大。優勝は金字「優勝」、準優勝は赤バッジで特に強調。stepped line の縦線と重ならないよう、降級直後の点のみラベルを点の下に置く）。年度ファイルはあるがデータの無い半期（R02・R03秋・H21秋 等）は`known:true`として扱い`spanGaps:true`で直線接続。そうした半期のツールチップには理由を出す。公式結果に立教が載っていない（`rikkyo_present: false` の団体戦として記録。H21秋・H22春は公式HTMLで全級に不在を確認）なら「不出場」、年度の `team_not_held_halves` にその半期があれば「開催なし」（R02春秋・R03秋の新型コロナによる中止。2026-12までは「団体戦の記録が無く `season.note` がある」で判定していたが、団体戦と無関係な注記で誤判定しうるため専用フィールドに変更）。理由が分からない半期は推測で書かず、ツールチップ自体を出さない（2026-12、以前は一律に「欠測」と表示していた）。年度ファイル自体が無い未収集期間（H17〜H20）は`known:false`としてデータセットを分割し、線を繋がず空白区間として表示（ツールチップは「情報収集中」。データの無い半期にカーソルを置いたとき Chart.js が隣の半期を拾わないよう、全スロットに値を持つホバー判定専用の不可視データセットを置く。2026-12修正前は隣の H16秋／H21春 を表示し、クリックでもそこへ移動していた）。横スクロールはPC/スマホ問わず常時有効（1スロット34〜38px、初期表示は直近＝右端）で、10年分程度はスクロールなしで見える設計。直近結果が昇級/降級の場合は次半期の所属リーグを点線＋中抜きマーカーで表示。各半期の列をクリックするとその年度の結果セクション（`SeasonSection` の `id`=年度コード）へスムーズスクロール（タッチ操作では1回目のタップでツールチップ、同じ列の2回目のタップで移動。ツールチップ下部に操作ヒントを表示。次期リーグ・未収集期間は対象外）。JS無効時は簡易テーブルにフォールバック |
 | **年度ノート（`note`）** | `season.note`（string\|null）を追加。年度全体・一部大会が新型コロナウイルス感染拡大等で開催されなかった事情をシーズン見出し直下に表示（例: R02は春秋とも中止、R03は秋季団体戦のみ中止）。データが無い場合の汎用メッセージより優先表示 |
 | **`club_html` ソース種別** | 部が過去に公開していた大会結果まとめページ（`www2.rikkyo.ac.jp/web/z4000060/homepage1/`、平成12〜16年度分。Shift-JIS）由来のデータ用に追加。出典ラベルは「(旧)部サイト」 |
 | **社団戦パイプライン試作（ROADMAP §2-1/2-2）** | `scraper/fetch_shadan.py`＋`parse_shadan.py`（pdfplumber）で第34回（R07）を抽出。順位一覧PDFの2段組を座標で左右分割し（赤/白はヘッダー表記から取得）立教2チームの成績を取得 → `data/shadan/confirmed/R07.json`（`teams[]`、`league_table`は現状 null）。`source_type: shadan_pdf` を新設し `data/shadan/schema.json`＋`validate.yml` で検証（保存前にもスキーマ検証）。個人ランキングPDFは所属部から自動導出（第34回: 3部白=立教大学紫龍会14名 / 6部赤=紫龍会13名）し `data/auto/shadan/`（gitignore）にのみ出力・非公開。`site/src/pages/shadan/index.astro` で2チーム並列表示・出典PDFリンク付き、ナビに「社団戦」追加 |
@@ -449,6 +449,7 @@ HTML/xlsx ファイル先頭行付近から `1日目 ○月○日 於 ○○大�
 | `season` | string | ✓ | 年度キー。関東は `R08`〜`H01`、全国は西暦 `2016` 等。ファイル名と一致させる。元年は `01`(表示は「元年」、詳細は下記) |
 | `season_label` | string | ✓ | 表示用。`令和8年度` / `2016年度`。元年は `令和元年度`(`令和1年度` としない) |
 | `note` | string\|null | – | 年度全体・一部大会が開催されなかった事情の注記(例: 新型コロナウイルス感染拡大による中止)。設定するとシーズン見出し直下に表示される |
+| `team_not_held_halves` | array of `"spring"`\|`"autumn"` | – | 団体戦が開催されなかった半期。昇降級グラフで「開催なし」と表示する根拠（理由の文章は `note` に書く）。例: R02 は `["spring","autumn"]`、R03 は `["autumn"]` |
 | `events[].level` | enum | ✓ | `regional` \| `national` |
 | `events[].type` | enum | ✓ | `team`(団体)\| `individual`(個人) |
 | `events[].name` | string | ✓ | 大会名。`春季団体戦` `秋季個人戦` `学生王座戦` 等 |
@@ -456,7 +457,7 @@ HTML/xlsx ファイル先頭行付近から `1日目 ○月○日 於 ○○大�
 | `events[].season_half` | enum\|null | – | `spring` \| `autumn` \| `null`(名寄せ用。春秋の判別) |
 | `events[].date` | string\|null | – | 判明範囲で。`YYYY` / `YYYY-MM` / `YYYY-MM-DD` / 期間は `開始/終了`。不明は `null` |
 | `events[].venue` | string\|null | – | 会場。不明は `null` か `""` |
-| `events[].source_url` | string | ✓ | 一次情報の URL(連盟PDF/HTMLページ/掲示板記事のいずれか)。`manual` で公開URLが無い場合はプレースホルダ `"#"`(サイト上ではリンクを張らない) |
+| `events[].source_url` | string | ✓ | 一次情報の URL(連盟PDF/HTMLページ/掲示板記事のいずれか)。`manual` で公開URLが無い場合はプレースホルダ `"#"`(サイト上ではリンクを張らない)。スキーマで `http(s)://` か `"#"` に限定（他のURL欄も `http(s)://` に限定。`javascript:` 等がリンクとして出力されるのを防ぐため。`format: uri` は検証ライブラリの既定では検査されない） |
 | `events[].source_type` | enum | ✓ | `kanto_pdf` \| `kanto_html` \| `kanto_xlsx` \| `kanto_image` \| `national_pdf` \| `national_html` \| `national_xlsx` \| `bbs` \| `manual` \| `club_html` |
 | `events[].rikkyo_present` | bool | ✓ | 立教が登場するか。`false` のイベントは原則保存しない(§2.4) |
 | `events[].rikkyo_result` | object\|null | 団体 | 下記参照。個人イベントでは `null` |
@@ -491,7 +492,7 @@ HTML/xlsx ファイル先頭行付近から `1日目 ○月○日 於 ○○大�
   shadan ページにレーティング推移を表示する。登録番号（reg_no）は内部キーでありページには表示しない。
 
 `rikkyo_result`(団体): `{ "rank": int|null, "wins": number|null, "losses": int|null, "points": number|null, "board_wins": number|null, "promotion": "昇級"|"降級"|null, "note": string, "highlight": string|null }`
-- `wins`/`losses` は**チームマッチ単位**の勝敗数（「5勝2敗」表示用。カードには `losses` が分かる場合のみ表示）。`wins` は持将棋(引分)を0.5勝として合算した古い年度の資料があるため小数を許容する。
+- `wins`/`losses` は**チームマッチ単位**の勝敗数（「5勝2敗」表示用。カードには `losses` が分かる場合は「N勝M敗」、不明な場合は `wins` が `points` と異なるときのみ「N勝」を表示）。`wins` は持将棋(引分)を0.5勝として合算した古い年度の資料があるため小数を許容する。
 - `points` = **勝点**（チームマッチの勝利数）、`board_wins` = **勝数**（個人戦局の合計勝利数）。`kanto_table` の立教行の `points`/`wins` と一致させる。
 - `note` = 結果行に添える補足（参加チーム数・合同チーム等）。出典が何かといったメタ情報は書かない（出典は `source_type`／`source_url` と出典ラベルで示す）。`highlight`（任意）= 特筆したい出来事（例: H22秋「3年ぶりに勝ち点を獲得」）。結果行に淡い紫の枠付きラベルとして `note` より目立たせて表示する。A級昇級・A級優勝等の節目バナー（`milestone`）ほどには目立たせない。
 - 2026-12修正: H21〜R07 はスクレイパーが連盟の表の列順（実際は「勝点・勝数・順位」）を「勝数・勝点・順位」と誤認しており、`kanto_table.rows[]` の `wins`/`points` が全行逆、`rikkyo_result.points` に勝数が入っていた。また H01〜H15 は `rikkyo_result.wins` に勝数が入っていた。全年度を各行のスコア合計（=勝数）と照合して修正し、`board_wins` を新設。スクレイパーは当初、列順に依存せず大小関係（勝数 ≥ 勝点）で判定する `split_points_board()` にしたが、不戦勝（勝点1・勝数0）などで黙って入れ替わるため、同月中に**資料の見出し行（「勝点」「勝数」の並び）で列を決める** `parse_team.stats_order()`／`assign_points_board()` に置き換えた（見出しが無ければ連盟の並び＝勝点→勝数）。あわせて各行の勝数をその行のスコア合計と照合し、合わなければ警告を出す（値は資料どおり採用）。手元の連盟ファイル54件で置き換え前後の解析結果が完全一致することを確認済み。
@@ -569,7 +570,7 @@ repo-root/
 └─ .github/workflows/
    ├─ deploy.yml                # push → GitHub Pages 自動デプロイ ✓
    ├─ validate.yml              # confirmed/ + shadan/confirmed/ + shadan/players/ スキーマ検証 CI ✓
-   └─ scrape.yml                # スクレイパ手動実行ワークフロー ✓
+   └─ scrape.yml                # スクレイパ手動実行ワークフロー（動作確認用・コミットしない） ✓
 ```
 
 ---

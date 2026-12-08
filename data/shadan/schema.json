@@ -19,9 +19,9 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "hub_url": { "type": "string", "format": "uri" },
-        "ichiran_pdf": { "type": "string", "format": "uri" },
-        "league_pdf": { "type": "array", "items": { "type": "string", "format": "uri" } }
+        "hub_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "ichiran_pdf": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "league_pdf": { "type": "array", "items": { "type": "string", "format": "uri", "pattern": "^https?://" } }
       }
     },
     "teams": {
@@ -48,7 +48,7 @@
           "description": "null=残留(開催中は未確定)。調整=◆調整圏で終え、自動昇降ではない調整枠"
         },
         "source_type": { "type": "string", "enum": ["shadan_pdf"] },
-        "source_url": { "type": "string", "format": "uri" },
+        "source_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
         "league_table": {
           "oneOf": [
             { "$ref": "#/definitions/ShadanLeagueTable" },
