@@ -132,7 +132,8 @@ const GA_MEASUREMENT_ID = 'G-Z5GSX75264';
   @media (max-width: 600px) {
     /* スマホではナビをタイトルの下の段に回す */
     header { flex-wrap: wrap; row-gap: 0.4rem; padding: 0.8rem 1rem; }
-    header h1 { flex-basis: 100%; font-size: 1.25rem; }
+    /* ページ側で --header-h1-mobile を指定すると上書きできる(result ページが 1.1rem に縮小) */
+    header h1 { flex-basis: 100%; font-size: var(--header-h1-mobile, 1.25rem); }
     header nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
     header nav a { margin-left: 0; }
   }
