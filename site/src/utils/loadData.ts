@@ -86,6 +86,8 @@ export interface Event {
   rikkyo_result: RikkyoResult | null;
   rikkyo_players: RikkyoPlayer[];
   national_qualification: string | null;
+  /** その大会について部が書いた記事(部の note 等)のURL */
+  article_url?: string | null;
   bbs_detail: BbsDetail | null;
   kanto_table: KantoTable | null;
   schedule: ScheduleDay[] | null;

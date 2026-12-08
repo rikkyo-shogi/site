@@ -76,6 +76,11 @@
         "national_qualification": {
           "type": ["string", "null"]
         },
+        "article_url": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "description": "その大会について部が書いた記事(部の note 等)のURL。出典とは別に、カードにリンクとして表示する"
+        },
         "bbs_detail": {
           "oneOf": [
             { "$ref": "#/definitions/BbsDetail" },

@@ -157,6 +157,7 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
       : <a href={event.source_url} target="_blank" rel="noopener">[{sourceLabel} 出典]</a>}
     {/* 掲示板等の詳細(bbs_detail)を対戦表の都合で表示しないカードでも、その出典(全勝者の出典等)へのリンクは並べる */}
     {showBbsLinkOnly && <> <a href={bbs!.source_url} target="_blank" rel="noopener">[{bbsSourceLabel} 出典]</a></>}
+    {event.article_url && <> <a href={event.article_url} target="_blank" rel="noopener">[部のnote 記事]</a></>}
   </div>
 </div>
 
