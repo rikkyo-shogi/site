@@ -58,7 +58,7 @@
         },
         "source_type": {
           "type": "string",
-          "enum": ["kanto_pdf", "kanto_html", "kanto_xlsx", "national_pdf", "national_html", "national_xlsx", "bbs", "manual", "club_html"]
+          "enum": ["kanto_pdf", "kanto_html", "kanto_xlsx", "kanto_image", "national_pdf", "national_html", "national_xlsx", "bbs", "manual", "club_html"]
         },
         "rikkyo_present": {
           "type": "boolean"

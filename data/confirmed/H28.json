@@ -73,8 +73,8 @@
       "season_half": "spring",
       "date": null,
       "venue": null,
-      "source_url": "http://kantoshogi.web.fc2.com/kekka/H28/h28sdantai1.pdf",
-      "source_type": "kanto_pdf",
+      "source_url": "http://kantoshogi.web.fc2.com/kekka/H28/h28sdantai1.png",
+      "source_type": "kanto_image",
       "rikkyo_present": true,
       "rikkyo_result": {
         "rank": 4,
@@ -161,7 +161,7 @@
         {
           "day": 2,
           "date": "平成28年5月8日(日)",
-          "venue": "東京農業大学農学部キャンパス"
+          "venue": "東京理科大学葛飾キャンパス"
         },
         {
           "day": 3,
@@ -172,146 +172,56 @@
       "kanto_table": {
         "division": "B2級",
         "teams": [
-          "専修大学",
-          "神奈川大学",
-          "芝浦工業大学",
           "東京都市大学",
-          "埼玉大学",
-          "理大理工",
           "立教大学",
-          "東京電機大学"
+          "神奈川大学",
+          "理大理工",
+          "専修大学",
+          "芝浦工業大学",
+          "東京電機大学",
+          "埼玉大学"
         ],
         "team_abbrevs": [
-          "専修",
-          "神奈川",
-          "芝浦",
           "都市",
-          "埼玉",
-          "理工",
           "立教",
-          "電機"
+          "神奈川",
+          "理工",
+          "専修",
+          "芝浦",
+          "電機",
+          "埼玉"
         ],
         "rows": [
           {
-            "team": "専修大学",
+            "team": "東京都市大学",
             "seeding": 1,
             "scores": [
               null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              6.0,
-              null
-            ],
-            "wins": null,
-            "points": null,
-            "rank": null,
-            "promotion": null
-          },
-          {
-            "team": "神奈川大学",
-            "seeding": 2,
-            "scores": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              4.0,
-              null
-            ],
-            "wins": null,
-            "points": null,
-            "rank": null,
-            "promotion": null
-          },
-          {
-            "team": "芝浦工業大学",
-            "seeding": 3,
-            "scores": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              5.0,
-              null
-            ],
-            "wins": null,
-            "points": null,
-            "rank": null,
-            "promotion": null
-          },
-          {
-            "team": "東京都市大学",
-            "seeding": 4,
-            "scores": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
               1.0,
-              null
-            ],
-            "wins": null,
-            "points": null,
-            "rank": null,
-            "promotion": null
-          },
-          {
-            "team": "埼玉大学",
-            "seeding": 5,
-            "scores": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
               2.0,
-              null
+              4.0,
+              3.0,
+              3.0,
+              4.0,
+              2.0
             ],
-            "wins": null,
-            "points": null,
-            "rank": null,
-            "promotion": null
-          },
-          {
-            "team": "理大理工",
-            "seeding": 6,
-            "scores": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              2.0,
-              null
-            ],
-            "wins": null,
-            "points": null,
-            "rank": null,
+            "wins": 19.0,
+            "points": 2.0,
+            "rank": 6,
             "promotion": null
           },
           {
             "team": "立教大学",
-            "seeding": 7,
+            "seeding": 2,
             "scores": [
-              1.0,
-              3.0,
-              2.0,
               6.0,
-              5.0,
-              5.0,
               null,
-              4.0
+              3.0,
+              5.0,
+              1.0,
+              2.0,
+              4.0,
+              5.0
             ],
             "wins": 26.0,
             "points": 4.0,
@@ -319,21 +229,111 @@
             "promotion": null
           },
           {
+            "team": "神奈川大学",
+            "seeding": 3,
+            "scores": [
+              5.0,
+              4.0,
+              null,
+              5.0,
+              5.0,
+              4.0,
+              4.5,
+              5.0
+            ],
+            "wins": 32.5,
+            "points": 6.0,
+            "rank": 1,
+            "promotion": "昇級"
+          },
+          {
+            "team": "理大理工",
+            "seeding": 4,
+            "scores": [
+              3.0,
+              2.0,
+              2.0,
+              null,
+              4.0,
+              1.0,
+              4.0,
+              2.0
+            ],
+            "wins": 18.0,
+            "points": 2.0,
+            "rank": 7,
+            "promotion": "降級"
+          },
+          {
+            "team": "専修大学",
+            "seeding": 5,
+            "scores": [
+              4.0,
+              6.0,
+              2.0,
+              3.0,
+              null,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "wins": 27.0,
+            "points": 5.0,
+            "rank": 2,
+            "promotion": "昇級"
+          },
+          {
+            "team": "芝浦工業大学",
+            "seeding": 6,
+            "scores": [
+              4.0,
+              5.0,
+              3.0,
+              6.0,
+              3.0,
+              null,
+              5.0,
+              2.0
+            ],
+            "wins": 28.0,
+            "points": 4.0,
+            "rank": 3,
+            "promotion": null
+          },
+          {
             "team": "東京電機大学",
+            "seeding": 7,
+            "scores": [
+              3.0,
+              3.0,
+              2.5,
+              3.0,
+              3.0,
+              2.0,
+              null,
+              4.0
+            ],
+            "wins": 20.5,
+            "points": 1.0,
+            "rank": 8,
+            "promotion": "降級"
+          },
+          {
+            "team": "埼玉大学",
             "seeding": 8,
             "scores": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
+              5.0,
+              2.0,
+              2.0,
+              5.0,
+              3.0,
+              5.0,
               3.0,
               null
             ],
-            "wins": null,
-            "points": null,
-            "rank": null,
+            "wins": 25.0,
+            "points": 3.0,
+            "rank": 5,
             "promotion": null
           }
         ]
