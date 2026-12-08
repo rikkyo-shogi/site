@@ -37,6 +37,7 @@ const GA_MEASUREMENT_ID = 'G-Z5GSX75264';
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#541a86" />
 
   <!-- Google tag (gtag.js) -->
   <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
@@ -50,6 +51,9 @@ const GA_MEASUREMENT_ID = 'G-Z5GSX75264';
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
+  <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
+  <link rel="icon" href={`${base}/favicon.png`} type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
   {noindex && <meta name="robots" content="noindex,nofollow" />}
 
   <!-- OGP -->
@@ -125,6 +129,13 @@ const GA_MEASUREMENT_ID = 'G-Z5GSX75264';
   header h1 a { color: inherit; text-decoration: none; }
   header nav a { color: #d8c8ee; text-decoration: none; margin-left: 1rem; font-size: 0.9rem; }
   header nav a:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    /* スマホではナビをタイトルの下の段に回す */
+    header { flex-wrap: wrap; row-gap: 0.4rem; padding: 0.8rem 1rem; }
+    header h1 { flex-basis: 100%; font-size: 1.25rem; }
+    header nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+    header nav a { margin-left: 0; }
+  }
   footer { text-align: center; font-size: 0.75rem; color: #aaa; padding: 2rem 1rem; border-top: 1px solid #eee; margin-top: 3rem; }
   .sns-links { display: flex; justify-content: center; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
   .sns-links a {
