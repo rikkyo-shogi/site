@@ -56,8 +56,11 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
   {result && (
     <div class="result-row">
       {result.rank != null && <span class="rank">{result.rank}位</span>}
-      {/* 「N勝M敗」は敗数が分かる場合のみ(勝ち数だけだと直後の勝点と同じ値の重複表示になるため) */}
-      {result.wins != null && result.losses != null && <span class="score">{result.wins}勝{result.losses}敗</span>}
+      {/* 「N勝M敗」は敗数が分かる場合のみ。敗数が不明なときは、勝ち数が勝点と同じなら重複表示になるため出さず、
+          異なる(持将棋を0.5勝とした古い資料の 4.5勝 等)ときだけ「N勝」を出す */}
+      {result.wins != null && (result.losses != null
+        ? <span class="score">{result.wins}勝{result.losses}敗</span>
+        : result.wins !== result.points && <span class="score">{result.wins}勝</span>)}
       {result.points != null && <span class="points">勝点{result.points}</span>}
       {result.board_wins != null && <span class="points">勝数{result.board_wins}</span>}
       {result.promotion && <span class:list={['promo', result.promotion === '昇級' ? 'up' : 'down']}>{result.promotion}</span>}
@@ -155,7 +158,10 @@ const perfectPlayers = (event.rikkyo_players ?? []).filter(p => p.best_result?.i
         </div>
       )}
       {bbs.comment && <p class="bbs-comment">{bbs.comment}</p>}
-      <p class="bbs-source">出典: <a href={bbs.source_url} target="_blank" rel="noopener">{bbsSourceLabel}</a></p>
+      {/* カード下部の出典リンクと同じURLなら二重になるため出さない(掲示板由来のカード等) */}
+      {bbs.source_url !== event.source_url && (
+        <p class="bbs-source">出典: <a href={bbs.source_url} target="_blank" rel="noopener">{bbsSourceLabel}</a></p>
+      )}
     </div>
   )}
 

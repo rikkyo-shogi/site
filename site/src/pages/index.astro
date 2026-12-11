@@ -14,7 +14,7 @@ const jsonLd = JSON.stringify({
   url: 'https://rikkyo-shogi.github.io/site/',
   sport: '将棋',
   memberOf: { '@type': 'CollegeOrUniversity', name: '立教大学' },
-});
+}).replace(/</g, '\\u003c');  // script 要素を抜け出せないよう < をエスケープ
 ---
 
 <BaseLayout
