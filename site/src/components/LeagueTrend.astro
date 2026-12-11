@@ -61,8 +61,7 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
 <section class="league-trend" aria-labelledby="league-trend-title">
   <h3 id="league-trend-title">団体戦 昇降級の推移</h3>
   <p class="lt-lead">
-    <span class="lt-legend"><span class="lt-mark champ">★</span>優勝</span>
-    <span class="lt-legend"><span class="lt-mark runner-up">◆</span>準優勝</span>
+    <span class="lt-legend"><span class="lt-mark up">▲</span>昇級</span>
     <span class="lt-legend"><span class="lt-mark down">▼</span>降級</span>
   </p>
 
@@ -143,66 +142,19 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
     const Y_MIN = 0.2;
 
     const THEME = '#541a86';
-    const GOLD = '#d4a000';
-    const DEMOTE = '#1565c0';
-    const RUNNER_UP = '#b00000';
+    const PROMOTE = '#14853f';
+    const DEMOTE = '#1f63c7';
     const SURFACE = '#ffffff';
 
-    // Chart.js の pointStyle:'star' は星型ではなくアスタリスク状になるため、
-    // 凡例の★と見た目を揃えるために5稜星をcanvasに描く。白いハロー(surface ring)を
-    // 下地に焼き込み、線や他のマーカーと重なっても視認できるようにする。
-    function starPoint(color: string, radius: number): HTMLCanvasElement {
-      const size = radius * 2 + 8;
-      const c = document.createElement('canvas');
-      c.width = size;
-      c.height = size;
-      const ctx = c.getContext('2d')!;
-      const cx = size / 2, cy = size / 2;
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius + 3, 0, Math.PI * 2);
-      ctx.fillStyle = SURFACE;
-      ctx.fill();
-
-      const outerR = radius, innerR = radius * 0.42;
-      let rot = -Math.PI / 2;
-      const step = Math.PI / 5;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-      for (let i = 0; i < 5; i++) {
-        rot += step;
-        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-        rot += step;
-        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-      }
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-      return c;
-    }
-    const starImg = starPoint(GOLD, 9);
-
-    // 各級とも1位=優勝・2位=準優勝で、どちらも昇級を伴う(実データで確認済み: 昇級の記録は
-    // すべて1位か2位)。「昇級」を別マーカーにすると優勝・準優勝と意味が重複するため、
-    // 昇級は独立表示せず優勝・準優勝で表す。降級のみ他の順位でも起こりうるため別マーカーで残す。
+    // 昇降級は「級が変わる縦線」を色つき矢印(緑▲昇級・青▼降級)にして示し(levelArrows)、点は全期間同じ
+    // 中抜きの丸にして各期の順位を上に書く(2026-12。以前は優勝★・準優勝◆・降級▼のマーカーで表していたが、
+    // 昇級そのものに印が無く、階段のどこで級が変わったのか分かりにくかったため)。優勝・準優勝はツールチップに出す。
     const isRunnerUp = (p: (typeof points)[number]) => !!p && p.rank === 2 && !p.champion;
     const data = points.map(p => (p ? p.level : null));
-    // 準優勝は降級の▼と紛らわしくないよう、三角ではなく菱形(rectRot)で区別する
-    const pointStyle = points.map(p => (p ? (p.champion ? starImg : (isRunnerUp(p) ? 'rectRot' : (p.promotion === '降級' ? 'triangle' : 'circle'))) : 'circle'));
-    // 降級は下向き三角(180度回転)、それ以外は既定の向き
-    const pointRotation = points.map(p => (p && p.promotion === '降級' ? 180 : 0));
-    const pointRadius = points.map(p => (p ? (p.champion ? 9 : (isRunnerUp(p) || p.promotion === '降級' ? 6.5 : 3.5)) : 0));
-    // 優勝・準優勝・降級は強調色で塗り、通常点は中抜き(白地+紫紺の輪)にして控えめに
-    const accentColor = (p: (typeof points)[number]) => {
-      if (!p) return null;
-      if (p.champion) return GOLD;
-      if (isRunnerUp(p)) return RUNNER_UP;
-      if (p.promotion === '降級') return DEMOTE;
-      return null;
-    };
-    const pointBg = points.map(p => accentColor(p) ?? (p ? SURFACE : THEME));
-    const pointBorder = points.map(p => accentColor(p) ?? THEME);
-    const pointBorderWidth = points.map(p => (accentColor(p) ? 2 : 1.5));
+    const pointRadius = points.map(p => (p ? 4 : 0));
+    const pointBg = points.map(p => (p ? SURFACE : THEME));
+    const pointBorder = points.map(() => THEME);
+    const pointBorderWidth = points.map(() => 2);
     const pointHoverRadius = pointRadius.map(r => (r ? r + 2 : 0));
 
     // 次期リーグの点線セグメント: 最終実績点 → 次半期の点(中抜きマーカー)
@@ -275,11 +227,85 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
       if (curStart !== null) islands.push({ start: curStart, end: known.length - 1 });
     }
 
-    // 各半期の「何位だったか」を点の上に常時表示する(ホバーしないと分からないツールチップだけでは
-    // 埋もれてしまうため。当初はA級在籍時のみだったが、全期間に拡大した)。
-    // 優勝は★マーカーで表現済みなので文字は「優勝」、準優勝(2位)はバッジ+太字で特に強調する。
-    // stepped line は「水平→垂直」の順で描かれ、点の真上/真下に前の半期からの縦線が来る。
-    // 降級直後の点は縦線が上から下りてきて上側のラベルと重なるため、その点だけラベルを下に置く。
+    // 島ごとに、実績のある点を順に並べる(データの無い半期は飛ばす。spanGaps で前後が直線接続されるため)
+    const realPoints = (island: { start: number; end: number }) => {
+      const out: number[] = [];
+      for (let i = island.start; i <= island.end; i++) if (points[i]) out.push(i);
+      return out;
+    };
+
+    // 級が変わる縦線(stepped:'middle' なので前後の期の真ん中に来る)を、昇級=緑▲・降級=青▼の矢印と
+    // 「昇級」「降級」ラベルで描く。この期の結果を受けて次の期から級が変わったことを表す。
+    const drawArrow = (ctx: CanvasRenderingContext2D, x: number, y1: number, y2: number, up: boolean, dashed = false) => {
+      const color = up ? PROMOTE : DEMOTE;
+      const head = 7;
+      const tip = y2 + (up ? head : -head);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 4;
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x, y1);
+      ctx.lineTo(x, tip);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(x - head, tip);
+      ctx.lineTo(x + head, tip);
+      ctx.lineTo(x, y2);
+      ctx.closePath();
+      ctx.fill();
+      // ラベル(角丸のピル)を矢印の中ほどに重ねる。幅はスマホの1半期(34px)に収まるよう約28px
+      const text = up ? '昇級' : '降級';
+      ctx.font = 'bold 10px sans-serif';
+      const w = ctx.measureText(text).width + 8, h = 16, r = 8;
+      const cy = (y1 + y2) / 2, x0 = x - w / 2, y0 = cy - h / 2;
+      ctx.beginPath();
+      ctx.moveTo(x0 + r, y0);
+      ctx.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
+      ctx.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
+      ctx.arcTo(x0, y0 + h, x0, y0, r);
+      ctx.arcTo(x0, y0, x0 + w, y0, r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, cy + 0.5);
+      ctx.restore();
+    };
+    const levelArrows = {
+      id: 'levelArrows',
+      afterDatasetsDraw(chart: any) {
+        const { ctx } = chart;
+        islands.forEach((island, dsIndex) => {
+          const meta = chart.getDatasetMeta(dsIndex);
+          const idx = realPoints(island);
+          for (let k = 0; k + 1 < idx.length; k++) {
+            const a = points[idx[k]]!, b = points[idx[k + 1]]!;
+            if (a.level === b.level) continue;
+            const ea = meta.data[idx[k]], eb = meta.data[idx[k + 1]];
+            if (!ea || !eb) continue;
+            drawArrow(ctx, (ea.x + eb.x) / 2, ea.y, eb.y, b.level > a.level);
+          }
+        });
+        // 次期リーグ(予測)への移動も同じ矢印で示す(点線)
+        if (projection) {
+          const meta = chart.getDatasetMeta(islands.length);
+          const lastIdx = labels.length - 1;
+          const ea = meta.data[lastIdx], eb = meta.data[lastIdx + 1];
+          const last = points[lastIdx];
+          if (ea && eb && last && last.level !== projection.level) {
+            drawArrow(ctx, (ea.x + eb.x) / 2, ea.y, eb.y, projection.level > last.level, true);
+          }
+        }
+      },
+    };
+
+    // 各半期の順位を点の上に常時表示する(ホバーしないと分からないツールチップだけでは埋もれるため)。
+    // 矢印のラベルと重ならないよう、矢印が点の上側にある点(上がっていく直前の点・下りてきた直後の点)だけ
+    // ラベルを点の下に置く。
     const rankLabels = {
       id: 'rankLabels',
       afterDatasetsDraw(chart: any) {
@@ -287,45 +313,26 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
         ctx.save();
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.fillStyle = THEME;
         islands.forEach((island, dsIndex) => {
           const meta = chart.getDatasetMeta(dsIndex);
-          let prevLevel: number | null = null;
-          for (let i = island.start; i <= island.end; i++) {
-            const p = points[i];
-            if (!p) continue; // データの無い半期は spanGaps で直線接続されるため、直前の実績点を引き継ぐ
-            const cameFromAbove = prevLevel != null && prevLevel > p.level;
-            prevLevel = p.level;
-            if (p.rank == null) continue;
+          const idx = realPoints(island);
+          idx.forEach((i, k) => {
+            const p = points[i]!;
+            if (p.rank == null) return;
             const el = meta.data[i];
-            if (!el) continue;
-            const runnerUp = isRunnerUp(p);
-            const text = p.champion ? '優勝' : (runnerUp ? '準優勝' : `${p.rank}位`);
-            const offset = pointRadius[i] + (runnerUp ? 12 : 8);
-            const y = cameFromAbove ? el.y + offset : el.y - offset;
-            if (runnerUp) {
-              // 全期間にラベルを出すため、バッジ幅(=文字幅+8px)を約40px以内に抑え、
-              // スマホの1半期34pxでも隣の半期のラベルと重ならないようにする
-              ctx.font = 'bold 11px sans-serif';
-              const w = ctx.measureText(text).width + 8;
-              const h = 17;
-              const x0 = el.x - w / 2, y0 = y - h / 2, r = 4;
-              ctx.beginPath();
-              ctx.moveTo(x0 + r, y0);
-              ctx.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
-              ctx.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
-              ctx.arcTo(x0, y0 + h, x0, y0, r);
-              ctx.arcTo(x0, y0, x0 + w, y0, r);
-              ctx.closePath();
-              ctx.fillStyle = RUNNER_UP;
-              ctx.fill();
-              ctx.fillStyle = '#fff';
-              ctx.fillText(text, el.x, y);
-            } else {
-              ctx.font = p.champion ? 'bold 11px sans-serif' : '10px sans-serif';
-              ctx.fillStyle = p.champion ? GOLD : THEME;
-              ctx.fillText(text, el.x, y);
-            }
-          }
+            if (!el) return;
+            const prev = k > 0 ? points[idx[k - 1]] : null;
+            // 島の最後の点は、次期リーグ(予測)へ上がる矢印も考慮する
+            const nextLevel = k + 1 < idx.length ? points[idx[k + 1]]!.level
+              : (projection && i === labels.length - 1 ? projection.level : null);
+            const cameFromAbove = !!prev && prev.level > p.level;
+            const goesUp = nextLevel != null && nextLevel > p.level;
+            const below = cameFromAbove || goesUp;
+            const offset = pointRadius[i] + 9;
+            ctx.fillText(`${p.rank}位`, el.x, below ? el.y + offset : el.y - offset);
+          });
         });
         ctx.restore();
       },
@@ -351,7 +358,7 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
     const islandDatasets = islands.map(({ start, end }) => ({
       label: '所属リーグ',
       data: data.map((v, i) => (i >= start && i <= end ? v : null)),
-      stepped: true as const,
+      stepped: 'middle' as const,
       spanGaps: true,           // 島の内側では、データの無い半期があっても直線で繋いで表示する
       borderColor: THEME,
       borderWidth: 2.5,
@@ -359,8 +366,6 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
       borderCapStyle: 'round' as const,
       fill: 'start' as const,
       backgroundColor: makeGradient(),
-      pointStyle,
-      pointRotation,
       pointRadius,
       pointHoverRadius,
       pointBackgroundColor: pointBg,
@@ -403,7 +408,7 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
         ...(projection ? [{
           label: '次期リーグ',
           data: projData,
-          stepped: true as const,
+          stepped: 'middle' as const,
           spanGaps: false,
           borderColor: 'rgba(84, 26, 134, 0.55)',
           borderWidth: 2,
@@ -429,7 +434,7 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
           pointHitRadius: 0,
         }],
       },
-      plugins: [tierBands, crosshair, rankLabels],
+      plugins: [tierBands, crosshair, levelArrows, rankLabels],
       options: {
         responsive: true,
         maintainAspectRatio: false,
@@ -572,9 +577,8 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
     padding: 0.2rem 0.65rem 0.2rem 0.55rem; color: #666; font-weight: 600;
   }
   .lt-mark { font-weight: bold; font-size: 0.95rem; line-height: 1; }
-  .lt-mark.down { color: #1565c0; }
-  .lt-mark.champ { color: #d4a000; }
-  .lt-mark.runner-up { color: #b00000; }
+  .lt-mark.up { color: #14853f; }
+  .lt-mark.down { color: #1f63c7; }
   .lt-note { color: #999; }
   .lt-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -0.2rem; padding: 0 0.2rem; }
   /* 1スロット(半期)あたり38px確保。PCの標準的なカード幅(~730〜830px)でも約20スロット=10年分は
