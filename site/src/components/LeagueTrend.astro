@@ -97,7 +97,8 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
                 <td>{p.label}</td>
                 <td>{p.division}</td>
                 <td>{p.rank}位</td>
-                <td>{p.champion ? '優勝' : (p.rank === 2 ? '準優勝' : (p.promotion === '降級' ? '降級' : ''))}</td>
+                {/* グラフと同じく昇級・降級を示す(優勝・準優勝はその補足) */}
+                <td>{[p.champion ? '優勝' : (p.rank === 2 ? '準優勝' : ''), p.promotion ?? ''].filter(Boolean).join('・')}</td>
               </tr>
             ))}
           </tbody>
@@ -137,7 +138,7 @@ const levelSummary = Object.entries(LEAGUE_AXIS_LABELS)
       projection: { label: string; level: number; division_label: string; reason: '昇級' | '降級' } | null;
     };
 
-    // y 軸の下限。C2(=1)の点へ降級したときは順位ラベルを点の下に描くため、0.5 ではなく
+    // y 軸の下限。C2(=1)の点でも順位ラベルを点の下に描くことがある(rankLabels 参照)ため、0.5 ではなく
     // 0.2 まで下げてチャート領域内(x軸の線より上)にラベルの置き場を確保する
     const Y_MIN = 0.2;
 
